@@ -1,0 +1,6 @@
+实测数据为128GBaud PAM4 背靠背和0.5km 标准单模光纤传输 
+光传输系统中，误码率BER需要达到3.8E-3，对应精度就是1-BER (0.9962)
+给的数据目前光接收功率在0dbm较好
+所以可以先跑这组matlab_pam4_data_btb_128G_0dbm/matlab_pam4_data_0.5km_128G_0dbm
+主函数：ber_pam4_nneq_adam_hard
+

@@ -1,0 +1,965 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Wed May 20 20:23:22 2026
+# Process ID: 35488
+# Current directory: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project
+# Command line: vivado.exe -mode batch -source C:\Users\19145\Desktop\dc_codex\shaolu\adam_equalizer_71_64_1_project\scripts\synth_adam_v8_ooc.tcl
+# Log file: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/vivado.log
+# Journal file: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project\vivado.jou
+# Running On        :Yangchaoyi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26200
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency     :2803 MHz
+# CPU Physical cores:14
+# CPU Logical cores :20
+# Host memory       :25551 MB
+# Swap memory       :8053 MB
+# Total Virtual     :33604 MB
+# Available Virtual :9701 MB
+#-----------------------------------------------------------
+source {C:\Users\19145\Desktop\dc_codex\shaolu\adam_equalizer_71_64_1_project\scripts\synth_adam_v8_ooc.tcl}
+# set project_root [file normalize [file join [file dirname [info script]] ..]]
+# set rtl_dir [file join $project_root rtl]
+# set output_dir [file join $project_root outputs]
+# set part_name "xcvu9p-flga2104-2L-e"
+# file mkdir $output_dir
+# read_verilog -sv [file join $rtl_dir Adam_Equalizer_Core_v8.v]
+read_verilog: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 518.160 ; gain = 203.492
+# read_verilog -sv [file join $rtl_dir Adam_Equalizer_Top_v8.v]
+# synth_design -top Adam_Equalizer_Top_v8 -part $part_name -mode out_of_context -flatten_hierarchy none
+Command: synth_design -top Adam_Equalizer_Top_v8 -part xcvu9p-flga2104-2L-e -mode out_of_context -flatten_hierarchy none
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 5240
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 977.125 ; gain = 456.020
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'Adam_Equalizer_Top_v8' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Top_v8.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Adam_Equalizer_Core_v8' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:3]
+	Parameter TOTAL_TAP bound to: 71 - type: integer 
+	Parameter N_HIDDEN bound to: 64 - type: integer 
+	Parameter LANES bound to: 16 - type: integer 
+	Parameter DATA_WIDTH bound to: 12 - type: integer 
+	Parameter STATE_WIDTH bound to: 32 - type: integer 
+	Parameter ETA_ACC_WIDTH bound to: 32 - type: integer 
+	Parameter MASTER_WIDTH bound to: 32 - type: integer 
+	Parameter MASTER_SHIFT bound to: 16 - type: integer 
+	Parameter BATCH_SIZE bound to: 512 - type: integer 
+	Parameter LAST_BATCH_SIZE bound to: 202 - type: integer 
+	Parameter NUM_BATCHES bound to: 20 - type: integer 
+	Parameter NUM_EPOCHS bound to: 200 - type: integer 
+	Parameter TRAIN_SAMPLES bound to: 9930 - type: integer 
+	Parameter VALID_SUBSET_SAMPLES bound to: 8192 - type: integer 
+	Parameter VALID_FULL_SAMPLES bound to: 200000 - type: integer 
+	Parameter SAMPLE_IDX_WIDTH bound to: 14 - type: integer 
+	Parameter UPDATE_IDX_WIDTH bound to: 12 - type: integer 
+	Parameter VALID_INTERVAL bound to: 10 - type: integer 
+	Parameter LR_PATIENCE bound to: 3 - type: integer 
+	Parameter MAX_LR_DECAYS bound to: 4 - type: integer 
+	Parameter ETA_SHIFT bound to: 16 - type: integer 
+	Parameter ETA_Q16 bound to: 16777 - type: integer 
+	Parameter ETA_Q16_B1 bound to: 8389 - type: integer 
+	Parameter ETA_Q16_B2 bound to: 1049 - type: integer 
+	Parameter X_TRAIN_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/x_train_packed.mem - type: string 
+	Parameter Y_TRAIN_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/y_train.mem - type: string 
+	Parameter W1_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w1_init.mem - type: string 
+	Parameter W2_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w2_init.mem - type: string 
+	Parameter B1_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b1_init.mem - type: string 
+	Parameter B2_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b2_init.mem - type: string 
+	Parameter BETA1_CORR_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta1_corr_q16.mem - type: string 
+	Parameter BETA2_CORR_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta2_corr_q16.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/x_train_packed.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:231]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/y_train.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:232]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w1_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:233]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w2_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:234]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b1_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:235]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b2_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:236]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta1_corr_q16.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:237]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta2_corr_q16.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:238]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:240]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:241]
+INFO: [Common 17-14] Message 'Synth 8-311' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6155] done synthesizing module 'Adam_Equalizer_Core_v8' (0#1) [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Adam_Equalizer_Top_v8' (0#1) [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Top_v8.v:3]
+WARNING: [Synth 8-6014] Unused sequential element back_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:711]
+WARNING: [Synth 8-6014] Unused sequential element pred_class_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:715]
+WARNING: [Synth 8-6014] Unused sequential element valid_symbol_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:716]
+WARNING: [Synth 8-6014] Unused sequential element valid_bit_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:717]
+WARNING: [Synth 8-6014] Unused sequential element subset_improved_pending_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:718]
+WARNING: [Synth 8-6014] Unused sequential element upd_param_old_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:720]
+WARNING: [Synth 8-6014] Unused sequential element upd_param_next_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:725]
+WARNING: [Synth 8-6014] Unused sequential element upd_master_next_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:726]
+WARNING: [Synth 8-6014] Unused sequential element eta_update_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:740]
+WARNING: [Synth 8-6014] Unused sequential element hidden_z_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:829]
+WARNING: [Synth 8-6014] Unused sequential element hidden_act_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:831]
+WARNING: [Synth 8-6014] Unused sequential element m_next_wide_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1018]
+WARNING: [Synth 8-6014] Unused sequential element v_raw_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1020]
+WARNING: [Synth 8-6014] Unused sequential element v_hat_raw_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1023]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_trial_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1035]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_square_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1036]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1038]
+WARNING: [Synth 8-6014] Unused sequential element div_rem_shift_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1070]
+WARNING: [Synth 8-6014] Unused sequential element div_quot_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1071]
+WARNING: [Synth 8-6014] Unused sequential element div_rem_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1073]
+WARNING: [Synth 8-6014] Unused sequential element master_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1093]
+WARNING: [Synth 8-6014] Unused sequential element p_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1094]
+WARNING: [Synth 8-6014] Unused sequential element m_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1095]
+WARNING: [Synth 8-6014] Unused sequential element v_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:1096]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1220.863 ; gain = 699.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1220.863 ; gain = 699.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvu9p-flga2104-2L-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xcvu9p-flga2104-2L-e
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1220.863 ; gain = 699.758
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/best_w2_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/w2_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/z1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/back_base_mem_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/grad_b1_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/grad_w2_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/v_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/v_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/m_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/m_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/master_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/b1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/best_b1_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8:/master_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:14 . Memory (MB): peak = 2014.035 ; gain = 1492.930
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   65 Bit       Adders := 1     
+	   2 Input   64 Bit       Adders := 63    
+	   3 Input   64 Bit       Adders := 10    
+	   2 Input   33 Bit       Adders := 2     
+	   3 Input   32 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 7     
+	   2 Input   27 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 2     
+	   3 Input   16 Bit       Adders := 1     
+	   2 Input   14 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 3     
+	   2 Input   10 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 7     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   4 Input     32 Bit         XORs := 1     
+	   2 Input      2 Bit         XORs := 1     
++---Registers : 
+	               64 Bit    Registers := 13    
+	               32 Bit    Registers := 22    
+	               18 Bit    Registers := 6     
+	               16 Bit    Registers := 7     
+	               14 Bit    Registers := 6     
+	               12 Bit    Registers := 68    
+	               10 Bit    Registers := 2     
+	                8 Bit    Registers := 10    
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 12    
++---Multipliers : 
+	              12x64  Multipliers := 1     
+	              32x32  Multipliers := 2     
+	              64x64  Multipliers := 1     
+	              10x32  Multipliers := 1     
+	               5x32  Multipliers := 1     
++---RAMs : 
+	             284K Bit	(4544 X 64 bit)          RAMs := 1     
+	             142K Bit	(4544 X 32 bit)          RAMs := 3     
+	              53K Bit	(4544 X 12 bit)          RAMs := 2     
+	               4K Bit	(64 X 64 bit)          RAMs := 3     
+	               2K Bit	(64 X 32 bit)          RAMs := 6     
+	              768 Bit	(64 X 12 bit)          RAMs := 5     
++---ROMs : 
+	                    ROMs := 2     
++---Muxes : 
+	   4 Input   64 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 60    
+	  26 Input   64 Bit        Muxes := 13    
+	   2 Input   32 Bit        Muxes := 24    
+	  26 Input   32 Bit        Muxes := 14    
+	   4 Input   32 Bit        Muxes := 4     
+	   3 Input   32 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 2     
+	  26 Input   16 Bit        Muxes := 2     
+	   2 Input   14 Bit        Muxes := 1     
+	   2 Input   13 Bit        Muxes := 1     
+	  26 Input   13 Bit        Muxes := 1     
+	   4 Input   13 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 15    
+	  26 Input   12 Bit        Muxes := 3     
+	   2 Input   10 Bit        Muxes := 4     
+	  26 Input   10 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 10    
+	  26 Input    8 Bit        Muxes := 7     
+	   4 Input    8 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 4     
+	  26 Input    6 Bit        Muxes := 3     
+	   2 Input    5 Bit        Muxes := 5     
+	   4 Input    5 Bit        Muxes := 2     
+	  26 Input    5 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 3     
+	  26 Input    2 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 1     
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 170   
+	  26 Input    1 Bit        Muxes := 121   
+	   4 Input    1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 6840 (col length:120)
+BRAMs: 4320 (col length: RAMB18 360 RAMB36 180)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6904] The RAM "u_core/v_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "u_core/v_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP round_mul_shift_unsigned_return1, operation Mode is: A*B.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: Generating DSP round_mul_shift_unsigned_return1, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: Generating DSP round_mul_shift_unsigned_return1, operation Mode is: A*B.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: Generating DSP round_mul_shift_unsigned_return1, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: operator round_mul_shift_unsigned_return1 is absorbed into DSP round_mul_shift_unsigned_return1.
+DSP Report: Generating DSP sqrt_next_tmp2, operation Mode is: A*B.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: Generating DSP sqrt_next_tmp2, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: Generating DSP sqrt_next_tmp2, operation Mode is: A*B.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: Generating DSP sqrt_next_tmp2, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+DSP Report: operator sqrt_next_tmp2 is absorbed into DSP sqrt_next_tmp2.
+INFO: [Synth 8-6904] The RAM "u_core/m_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "u_core/m_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP round_mul_shift_signed2, operation Mode is: A*B.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: Generating DSP round_mul_shift_signed2, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: Generating DSP round_mul_shift_signed2, operation Mode is: A*B.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: Generating DSP round_mul_shift_signed2, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: operator round_mul_shift_signed2 is absorbed into DSP round_mul_shift_signed2.
+DSP Report: Generating DSP in_val0, operation Mode is: A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: PCIN+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: Generating DSP in_val0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+DSP Report: operator in_val0 is absorbed into DSP in_val0.
+INFO: [Synth 8-6904] The RAM "u_core/v_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "u_core/v_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "u_core/v_w1_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "u_core/v_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "u_core/m_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "u_core/m_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "u_core/m_w1_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "u_core/m_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB0/grad_b1_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB0/grad_b1_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 4 [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:953]
+DSP Report: Generating DSP hidden_acc_scalar1, operation Mode is: A*B.
+DSP Report: operator hidden_acc_scalar1 is absorbed into DSP hidden_acc_scalar1.
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/best_b1_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/b1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/best_w2_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/w2_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP output_acc1, operation Mode is: A*B.
+DSP Report: operator output_acc1 is absorbed into DSP output_acc1.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: A*B2.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: PCIN+A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: Generating DSP div_abs_num2, operation Mode is: PCIN+A2*B.
+DSP Report: register div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+DSP Report: operator div_abs_num2 is absorbed into DSP div_abs_num2.
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/master_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/master_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP in_val, operation Mode is: A2*B.
+DSP Report: register debug_delta2_q_reg is absorbed into DSP in_val.
+DSP Report: operator in_val is absorbed into DSP in_val.
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/z1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/back_base_mem_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP p_1_out, operation Mode is: A*B.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: Generating DSP p_1_out, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: Generating DSP p_1_out, operation Mode is: A*B.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: Generating DSP p_1_out, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+DSP Report: operator p_1_out is absorbed into DSP p_1_out.
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/best_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/best_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/w1_mem_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/w1_mem_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/w1_mem_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/w1_mem_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/best_b1_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/b1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/best_w2_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/w2_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/master_b1_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/master_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/master_w1_reg",trying to implement using LUTRAM
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/master_w2_reg" of size (depth=64 x width=32) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/z1_mem_reg" of size (depth=64 x width=12) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB5/back_base_mem_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+WARNING: [Synth 8-6849] Infeasible attribute ram_style = "block" set for RAM "Adam_Equalizer_Core_v8__GB5/grad_w1_reg",trying to implement using LUTRAM
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[31]' (FDRE) to 'eta_q16_current_b1_reg[31]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[31]' (FDRE) to 'eta_q16_current_reg[31]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[31] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[30]' (FDRE) to 'eta_q16_current_b1_reg[30]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[31]' (FDRE) to 'eta_q16_current_b1_reg[30]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[30]' (FDRE) to 'eta_q16_current_reg[30]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[30] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[29]' (FDRE) to 'eta_q16_current_b1_reg[29]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[30]' (FDRE) to 'eta_q16_current_b1_reg[29]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[29]' (FDRE) to 'eta_q16_current_reg[29]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[29] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[28]' (FDRE) to 'eta_q16_current_b1_reg[28]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[29]' (FDRE) to 'eta_q16_current_b1_reg[28]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[28]' (FDRE) to 'eta_q16_current_reg[28]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[28] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[27]' (FDRE) to 'eta_q16_current_b1_reg[27]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[28]' (FDRE) to 'eta_q16_current_b1_reg[27]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[27]' (FDRE) to 'eta_q16_current_reg[27]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[27] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[26]' (FDRE) to 'eta_q16_current_b1_reg[26]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[27]' (FDRE) to 'eta_q16_current_b1_reg[26]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[26]' (FDRE) to 'eta_q16_current_reg[26]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[26] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[25]' (FDRE) to 'eta_q16_current_b1_reg[25]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[26]' (FDRE) to 'eta_q16_current_b1_reg[25]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[25]' (FDRE) to 'eta_q16_current_reg[25]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[25] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[24]' (FDRE) to 'eta_q16_current_b1_reg[24]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[25]' (FDRE) to 'eta_q16_current_b1_reg[24]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[24]' (FDRE) to 'eta_q16_current_reg[24]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[24] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[23]' (FDRE) to 'eta_q16_current_b1_reg[23]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[24]' (FDRE) to 'eta_q16_current_b1_reg[23]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[23]' (FDRE) to 'eta_q16_current_reg[23]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[23] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[22]' (FDRE) to 'eta_q16_current_b1_reg[22]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[23]' (FDRE) to 'eta_q16_current_b1_reg[22]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[22]' (FDRE) to 'eta_q16_current_reg[22]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[22] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[21]' (FDRE) to 'eta_q16_current_b1_reg[21]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[22]' (FDRE) to 'eta_q16_current_b1_reg[21]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[21]' (FDRE) to 'eta_q16_current_reg[21]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[21] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[20]' (FDRE) to 'eta_q16_current_b1_reg[20]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[21]' (FDRE) to 'eta_q16_current_b1_reg[20]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[20]' (FDRE) to 'eta_q16_current_reg[20]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[20] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[19]' (FDRE) to 'eta_q16_current_b1_reg[19]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[20]' (FDRE) to 'eta_q16_current_b1_reg[19]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[19]' (FDRE) to 'eta_q16_current_reg[19]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[19] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[18]' (FDRE) to 'eta_q16_current_b1_reg[18]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[19]' (FDRE) to 'eta_q16_current_b1_reg[18]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[18]' (FDRE) to 'eta_q16_current_reg[18]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[18] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[17]' (FDRE) to 'eta_q16_current_b1_reg[17]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[18]' (FDRE) to 'eta_q16_current_b1_reg[17]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[17]' (FDRE) to 'eta_q16_current_reg[17]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[17] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[16]' (FDRE) to 'eta_q16_current_b1_reg[16]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[17]' (FDRE) to 'eta_q16_current_b1_reg[16]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[16]' (FDRE) to 'eta_q16_current_reg[16]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[16] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[15]' (FDRE) to 'eta_q16_current_b1_reg[15]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[16]' (FDRE) to 'eta_q16_current_b1_reg[15]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[15]' (FDRE) to 'eta_q16_current_reg[15]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_reg[15] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[14]' (FDRE) to 'eta_q16_current_b1_reg[14]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_reg[15]' (FDRE) to 'eta_q16_current_b1_reg[14]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_b1_reg[14] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[14]' (FDRE) to 'eta_q16_current_b2_reg[13]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_b2_reg[13] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[13]' (FDSE) to 'eta_q16_current_reg[14]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[13]' (FDRE) to 'eta_q16_current_b2_reg[12]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_b2_reg[12] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[12]' (FDRE) to 'eta_q16_current_b2_reg[11]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\eta_q16_current_b2_reg[11] )
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[10]' (FDSE) to 'eta_q16_current_reg[14]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[9]' (FDRE) to 'eta_q16_current_b1_reg[12]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[12]' (FDRE) to 'eta_q16_current_reg[13]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[8]' (FDRE) to 'eta_q16_current_b1_reg[11]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[11]' (FDRE) to 'eta_q16_current_reg[12]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[7]' (FDRE) to 'eta_q16_current_b1_reg[10]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[10]' (FDRE) to 'eta_q16_current_reg[11]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[6]' (FDRE) to 'eta_q16_current_b1_reg[9]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[9]' (FDRE) to 'eta_q16_current_reg[10]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[5]' (FDRE) to 'eta_q16_current_b1_reg[8]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[8]' (FDRE) to 'eta_q16_current_reg[9]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[4]' (FDSE) to 'eta_q16_current_b1_reg[7]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[7]' (FDSE) to 'eta_q16_current_reg[8]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[3]' (FDSE) to 'eta_q16_current_b1_reg[6]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[6]' (FDSE) to 'eta_q16_current_reg[7]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[2]' (FDRE) to 'eta_q16_current_b1_reg[5]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[5]' (FDRE) to 'eta_q16_current_reg[6]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b2_reg[1]' (FDRE) to 'eta_q16_current_b1_reg[4]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[4]' (FDRE) to 'eta_q16_current_reg[5]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[3]' (FDRE) to 'eta_q16_current_reg[4]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[2]' (FDSE) to 'eta_q16_current_reg[3]'
+INFO: [Synth 8-3886] merging instance 'eta_q16_current_b1_reg[1]' (FDRE) to 'eta_q16_current_reg[2]'
+INFO: [Synth 8-4471] merging register 'epoch_idx_reg[7:0]' into 'epoch_idx_reg[7:0]' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:695]
+INFO: [Synth 8-4471] merging register 'tap_idx_reg[7:0]' into 'tap_idx_reg[7:0]' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:706]
+INFO: [Synth 8-4471] merging register 'batch_idx_reg[7:0]' into 'batch_idx_reg[7:0]' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:694]
+DSP Report: Generating DSP p_0_out, operation Mode is: (C:0x32)+A2*B.
+DSP Report: register debug_delta2_q_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator in_val is absorbed into DSP p_0_out.
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[0]' (FDRE) to 'hidden_idx_reg[0]'
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[1]' (FDRE) to 'hidden_idx_reg[1]'
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[2]' (FDRE) to 'hidden_idx_reg[2]'
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[3]' (FDRE) to 'hidden_idx_reg[3]'
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[4]' (FDRE) to 'hidden_idx_reg[4]'
+INFO: [Synth 8-3886] merging instance 'hidden_idx_reg_rep[5]' (FDRE) to 'hidden_idx_reg[5]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[0]' (FDRE) to 'flat_idx_reg[0]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[1]' (FDRE) to 'flat_idx_reg[1]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[2]' (FDRE) to 'flat_idx_reg[2]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[3]' (FDRE) to 'flat_idx_reg[3]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[4]' (FDRE) to 'flat_idx_reg[4]'
+INFO: [Synth 8-3886] merging instance 'flat_idx_reg_rep[5]' (FDRE) to 'flat_idx_reg[5]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[6]' (FDRE) to 'current_batch_size_reg[7]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[7]' (FDRE) to 'current_batch_size_reg[3]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[8]' (FDRE) to 'current_batch_size_reg[0]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[3]' (FDRE) to 'current_batch_size_reg[1]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[4]' (FDRE) to 'current_batch_size_reg[0]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[5]' (FDRE) to 'current_batch_size_reg[0]'
+INFO: [Synth 8-3886] merging instance 'current_batch_size_reg[0]' (FDRE) to 'current_batch_size_reg[2]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\current_batch_size_reg[2] )
+INFO: [Synth 8-3886] merging instance 'target_q_reg[15]' (FDRE) to 'target_q_reg[14]'
+INFO: [Synth 8-3886] merging instance 'target_q_reg[0]' (FDRE) to 'target_q_reg[14]'
+INFO: [Synth 8-3886] merging instance 'target_q_reg[1]' (FDRE) to 'target_q_reg[14]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\target_q_reg[14] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\active_valid_limit_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\lr_decay_count_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\state_reg[5] )
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB9/grad_w2_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "Adam_Equalizer_Core_v8__GB9/grad_w2_reg" of size (depth=64 x width=64) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-4471] merging register 'debug_delta2_q_reg[15:0]' into 'debug_delta2_q_reg[15:0]' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v8.v:683]
+INFO: [Synth 8-5546] ROM "output_before_q" won't be mapped to RAM because it is too sparse
+DSP Report: Generating DSP square_signed16_return0, operation Mode is: A*B.
+DSP Report: operator square_signed16_return0 is absorbed into DSP square_signed16_return0.
+DSP Report: Generating DSP p_0_out, operation Mode is: A2*B.
+DSP Report: register debug_delta2_q_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:47 ; elapsed = 00:01:12 . Memory (MB): peak = 2301.605 ; gain = 1780.500
+---------------------------------------------------------------------------------
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_d : 0 0 : 3101 12442 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_d : 0 1 : 3120 12442 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_d : 0 2 : 3101 12442 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_d : 0 3 : 3120 12442 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_10 : 0 0 : 3101 11782 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_10 : 0 1 : 3101 11782 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_10 : 0 2 : 2479 11782 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_10 : 0 3 : 3101 11782 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_12 : 0 0 : 3101 11141 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_12 : 0 1 : 2460 11141 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_12 : 0 2 : 2479 11141 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_12 : 0 3 : 3101 11141 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_14 : 0 0 : 2460 9675 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_14 : 0 1 : 2479 9675 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_14 : 0 2 : 2460 9675 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 in_val0_14 : 0 3 : 2276 9675 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_3 : 0 0 : 2719 7806 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_3 : 0 1 : 2361 7806 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_3 : 0 2 : 2726 7806 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_7 : 0 0 : 2357 6410 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_7 : 0 1 : 2730 6410 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_7 : 0 2 : 1323 6410 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 round_mul_shift_unsigned_return1_6 : 0 0 : 3101 5879 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 round_mul_shift_unsigned_return1_6 : 0 1 : 2778 5879 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 sqrt_next_tmp2_0 : 0 0 : 3101 5879 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 sqrt_next_tmp2_0 : 0 1 : 2778 5879 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 round_mul_shift_unsigned_return1_7 : 0 0 : 2759 5418 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 round_mul_shift_unsigned_return1_7 : 0 1 : 2659 5418 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 sqrt_next_tmp2_3 : 0 0 : 2759 5418 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB6 sqrt_next_tmp2_3 : 0 1 : 2659 5418 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 round_mul_shift_signed2_8 : 0 0 : 3101 5411 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 round_mul_shift_signed2_8 : 0 1 : 2310 5411 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 p_1_out_f : 0 0 : 2086 4191 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 p_1_out_f : 0 1 : 2105 4191 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 round_mul_shift_signed2_a : 0 0 : 2158 4053 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB7 round_mul_shift_signed2_a : 0 1 : 1895 4053 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 p_1_out_12 : 0 0 : 2086 3971 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 p_1_out_12 : 0 1 : 1885 3971 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 div_abs_num2_b : 0 0 : 2040 2040 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB10 square_signed16_return0_0 : 0 0 : 1937 1937 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB8 p_0_out_0 : 0 0 : 1434 1434 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 in_val_d : 0 0 : 1351 1351 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB10 p_0_out_2 : 0 0 : 1351 1351 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 hidden_acc_scalar1_0 : 0 0 : 1052 1052 : Used 1 time 0
+ Sort Area is Adam_Equalizer_Core_v8__GB5 output_acc1_2 : 0 0 : 1052 1052 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-----------------------+--------------------+---------------+----------------+
+|Module Name            | RTL Object         | Depth x Width | Implemented As | 
++-----------------------+--------------------+---------------+----------------+
+|Adam_Equalizer_Core_v8 | beta2_corr_rom     | 4096x27       | LUT            | 
+|Adam_Equalizer_Core_v8 | sample_idx_reg_rep | 16384x639     | Block RAM      | 
+|Adam_Equalizer_Core_v8 | beta1_corr_rom     | 4096x21       | LUT            | 
+|Adam_Equalizer_Core_v8 | sample_idx_reg_rep | 16384x639     | Block RAM      | 
++-----------------------+--------------------+---------------+----------------+
+
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+|Module Name                 | RTL Object        | Inference | Size (Depth x Width) | Primitives                                                   | 
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+|Adam_Equalizer_Core_v8__GB0 | grad_b1_reg       | Implied   | 64 x 64              | RAM64M8 x 20                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | best_w1_reg       | Implied   | 8 K x 12             | RAM64X1S x 12 RAM128X1S x 12 RAM256X1S x 12 RAM512X1S x 96   | 
+|Adam_Equalizer_Core_v8__GB5 | w1_mem_reg        | Implied   | 8 K x 12             | RAM64X1D x 12 RAM128X1D x 12 RAM256X1D x 204                 | 
+|Adam_Equalizer_Core_v8__GB5 | best_b1_reg       | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | b1_mem_reg        | Implied   | 64 x 12              | RAM64M8 x 4                                                  | 
+|Adam_Equalizer_Core_v8__GB5 | best_w2_reg       | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | w2_mem_reg        | Implied   | 64 x 12              | RAM64M8 x 4                                                  | 
+|Adam_Equalizer_Core_v8__GB5 | master_b1_reg     | Implied   | 64 x 32              | RAM64M8 x 10                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | master_w1_reg     | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|Adam_Equalizer_Core_v8__GB5 | master_w2_reg     | Implied   | 64 x 32              | RAM64M8 x 10                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | z1_mem_reg        | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | back_base_mem_reg | Implied   | 64 x 64              | RAM64X1S x 64                                                | 
+|Adam_Equalizer_Core_v8__GB5 | grad_w1_reg       | Implied   | 8 K x 64             | RAM64M8 x 1420                                               | 
+|u_core                      | v_b1_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | v_w1_reg          | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|u_core                      | v_w2_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | m_b1_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | m_w1_reg          | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|u_core                      | m_w2_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|Adam_Equalizer_Core_v8__GB9 | grad_w2_reg       | Implied   | 64 x 64              | RAM64M8 x 20                                                 | 
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-----------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name                  | DSP Mapping     | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-----------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 16     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 16     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 16     | 15     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 14     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 14     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A*B        | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A*B  | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 12     | 12     | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 12     | 12     | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B2            | 18     | 14     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A2*B            | 18     | 16     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A2*B       | 18     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (PCIN>>17)+A2*B | 13     | 13     | -      | -      | 13     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | A2*B            | 18     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | (PCIN>>17)+A2*B | 18     | 16     | -      | -      | 47     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | PCIN+A2*B       | 18     | 18     | -      | -      | 47     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A2*B            | 16     | 12     | -      | -      | 28     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | A*B             | 18     | 12     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | (PCIN>>17)+A*B  | 13     | 12     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | A*B             | 18     | 12     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB5  | (PCIN>>17)+A*B  | 18     | 12     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | (C:0x32)+A2*B   | 16     | 12     | 7      | -      | 28     | 1    | 0    | 0    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8       | A*B             | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|Adam_Equalizer_Core_v8__GB10 | A2*B            | 16     | 12     | -      | -      | 28     | 1    | 0    | -    | -    | -     | 0    | 0    | 
++-----------------------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:49 ; elapsed = 00:01:14 . Memory (MB): peak = 2301.605 ; gain = 1780.500
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+|Module Name                 | RTL Object        | Inference | Size (Depth x Width) | Primitives                                                   | 
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+|Adam_Equalizer_Core_v8__GB0 | grad_b1_reg       | Implied   | 64 x 64              | RAM64M8 x 20                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | best_w1_reg       | Implied   | 8 K x 12             | RAM64X1S x 12 RAM128X1S x 12 RAM256X1S x 12 RAM512X1S x 96   | 
+|Adam_Equalizer_Core_v8__GB5 | w1_mem_reg        | Implied   | 8 K x 12             | RAM64X1D x 12 RAM128X1D x 12 RAM256X1D x 204                 | 
+|Adam_Equalizer_Core_v8__GB5 | best_b1_reg       | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | b1_mem_reg        | Implied   | 64 x 12              | RAM64M8 x 4                                                  | 
+|Adam_Equalizer_Core_v8__GB5 | best_w2_reg       | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | w2_mem_reg        | Implied   | 64 x 12              | RAM64M8 x 4                                                  | 
+|Adam_Equalizer_Core_v8__GB5 | master_b1_reg     | Implied   | 64 x 32              | RAM64M8 x 10                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | master_w1_reg     | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|Adam_Equalizer_Core_v8__GB5 | master_w2_reg     | Implied   | 64 x 32              | RAM64M8 x 10                                                 | 
+|Adam_Equalizer_Core_v8__GB5 | z1_mem_reg        | Implied   | 64 x 12              | RAM64X1S x 12                                                | 
+|Adam_Equalizer_Core_v8__GB5 | back_base_mem_reg | Implied   | 64 x 64              | RAM64X1S x 64                                                | 
+|Adam_Equalizer_Core_v8__GB5 | grad_w1_reg       | Implied   | 8 K x 64             | RAM64M8 x 1420                                               | 
+|u_core                      | v_b1_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | v_w1_reg          | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|u_core                      | v_w2_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | m_b1_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|u_core                      | m_w1_reg          | Implied   | 8 K x 32             | RAM64X1S x 32 RAM128X1S x 32 RAM256X1S x 32 RAM512X1S x 256  | 
+|u_core                      | m_w2_reg          | Implied   | 64 x 32              | RAM64X1S x 32                                                | 
+|Adam_Equalizer_Core_v8__GB9 | grad_w2_reg       | Implied   | 64 x 64              | RAM64M8 x 20                                                 | 
++----------------------------+-------------------+-----------+----------------------+--------------------------------------------------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_9 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_10 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_11 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_12 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_13 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_14 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_15 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_16 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_17 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_18 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_19 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_20 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_21 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_22 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_23 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_24 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_25 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_26 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_27 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_28 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_29 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_30 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_31 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_32 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_33 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_34 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_35 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_36 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_37 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_38 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_39 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_40 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_41 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_42 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_43 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_44 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_45 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_46 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_47 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_48 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_49 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_50 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_51 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_52 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_53 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_54 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_55 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_56 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_57 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_58 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_59 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_60 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_61 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_62 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_63 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_64 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_65 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_66 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_67 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_68 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_69 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_70 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_71 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_72 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_73 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_74 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_75 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_76 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_77 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_78 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_79 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_80 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_81 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_82 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_83 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_84 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_85 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_86 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_87 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_88 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_89 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_90 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_91 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_92 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_93 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_94 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_95 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_96 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_97 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_98 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_core/i_13/sample_idx_reg_rep_99 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Common 17-14] Message 'Synth 8-7052' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:12:26 ; elapsed = 00:14:06 . Memory (MB): peak = 2301.605 ; gain = 1780.500
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+仿真数据为100GBaud PAM4 2km 标准单模光纤传输 
+光传输系统中，误码率BER需要达到3.8E-3，对应精度就是1-BER (0.9962)
+给的数据目前光接收功率在1dbm较好（BER=0.0029)
+所以可以先跑这组matlab_pam4_1dbm_2km_100G_sim_real_40GHZ
+主函数：ber_pam4_adam_sim
+

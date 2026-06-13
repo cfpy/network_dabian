@@ -1,0 +1,406 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Thu May 21 23:43:58 2026
+# Process ID: 14896
+# Current directory: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project
+# Command line: vivado.exe -mode batch -source C:\Users\19145\Desktop\dc_codex\shaolu\tools\synth_adam_v9_ooc.tcl
+# Log file: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/vivado.log
+# Journal file: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project\vivado.jou
+# Running On        :Yangchaoyi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26200
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency     :2803 MHz
+# CPU Physical cores:14
+# CPU Logical cores :20
+# Host memory       :25551 MB
+# Swap memory       :5100 MB
+# Total Virtual     :30651 MB
+# Available Virtual :15505 MB
+#-----------------------------------------------------------
+source {C:\Users\19145\Desktop\dc_codex\shaolu\tools\synth_adam_v9_ooc.tcl}
+# set proj_dir "C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project"
+# set out_dir "$proj_dir/outputs"
+# file mkdir $out_dir
+# set_param synth.elaboration.rodinMoreOptions {rt::set_parameter dissolveMemorySizeLimit 300000}
+# read_verilog -sv "$proj_dir/rtl/Adam_Equalizer_Core_v9.v"
+read_verilog: Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 517.285 ; gain = 200.961
+# read_verilog -sv "$proj_dir/rtl/Adam_Equalizer_Top_v9.v"
+# synth_design -top Adam_Equalizer_Top_v9 -part xcvu9p-flga2104-2L-e -mode out_of_context
+Command: synth_design -top Adam_Equalizer_Top_v9 -part xcvu9p-flga2104-2L-e -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 22744
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 975.875 ; gain = 455.629
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'Adam_Equalizer_Top_v9' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Top_v9.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Adam_Equalizer_Core_v9' [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:3]
+	Parameter TOTAL_TAP bound to: 71 - type: integer 
+	Parameter N_HIDDEN bound to: 64 - type: integer 
+	Parameter LANES bound to: 16 - type: integer 
+	Parameter DATA_WIDTH bound to: 12 - type: integer 
+	Parameter STATE_WIDTH bound to: 32 - type: integer 
+	Parameter ETA_ACC_WIDTH bound to: 32 - type: integer 
+	Parameter MASTER_WIDTH bound to: 32 - type: integer 
+	Parameter MASTER_SHIFT bound to: 16 - type: integer 
+	Parameter BATCH_SIZE bound to: 512 - type: integer 
+	Parameter LAST_BATCH_SIZE bound to: 202 - type: integer 
+	Parameter NUM_BATCHES bound to: 20 - type: integer 
+	Parameter NUM_EPOCHS bound to: 200 - type: integer 
+	Parameter TRAIN_SAMPLES bound to: 9930 - type: integer 
+	Parameter VALID_SUBSET_SAMPLES bound to: 8192 - type: integer 
+	Parameter VALID_FULL_SAMPLES bound to: 200000 - type: integer 
+	Parameter SAMPLE_IDX_WIDTH bound to: 14 - type: integer 
+	Parameter UPDATE_IDX_WIDTH bound to: 12 - type: integer 
+	Parameter VALID_INTERVAL bound to: 10 - type: integer 
+	Parameter LR_PATIENCE bound to: 3 - type: integer 
+	Parameter MAX_LR_DECAYS bound to: 4 - type: integer 
+	Parameter ETA_SHIFT bound to: 16 - type: integer 
+	Parameter ETA_Q16 bound to: 16777 - type: integer 
+	Parameter ETA_Q16_B1 bound to: 8389 - type: integer 
+	Parameter ETA_Q16_B2 bound to: 1049 - type: integer 
+	Parameter X_TRAIN_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/x_train_packed.mem - type: string 
+	Parameter Y_TRAIN_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/y_train.mem - type: string 
+	Parameter W1_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w1_init.mem - type: string 
+	Parameter W2_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w2_init.mem - type: string 
+	Parameter B1_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b1_init.mem - type: string 
+	Parameter B2_INIT_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b2_init.mem - type: string 
+	Parameter BETA1_CORR_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta1_corr_q16.mem - type: string 
+	Parameter BETA2_CORR_FILE bound to: C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta2_corr_q16.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/x_train_packed.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:237]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/y_train.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:238]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w1_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:239]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/w2_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:240]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b1_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:241]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/b2_init.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:242]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta1_corr_q16.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:243]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/data_v8_full/beta2_corr_q16.mem' is read successfully [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:244]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:246]
+WARNING: [Synth 8-311] ignoring non-constant assignment in initial block [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:247]
+INFO: [Common 17-14] Message 'Synth 8-311' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6155] done synthesizing module 'Adam_Equalizer_Core_v9' (0#1) [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Adam_Equalizer_Top_v9' (0#1) [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Top_v9.v:3]
+WARNING: [Synth 8-6014] Unused sequential element back_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:717]
+WARNING: [Synth 8-6014] Unused sequential element pred_class_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:721]
+WARNING: [Synth 8-6014] Unused sequential element valid_symbol_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:722]
+WARNING: [Synth 8-6014] Unused sequential element valid_bit_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:723]
+WARNING: [Synth 8-6014] Unused sequential element subset_improved_pending_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:724]
+WARNING: [Synth 8-6014] Unused sequential element upd_param_old_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:726]
+WARNING: [Synth 8-6014] Unused sequential element upd_param_next_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:731]
+WARNING: [Synth 8-6014] Unused sequential element upd_master_next_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:732]
+WARNING: [Synth 8-6014] Unused sequential element eta_update_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:746]
+WARNING: [Synth 8-6014] Unused sequential element lane_sum_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:824]
+WARNING: [Synth 8-6014] Unused sequential element lane_tap_idx_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:826]
+WARNING: [Synth 8-6014] Unused sequential element lane_flat_idx_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:828]
+WARNING: [Synth 8-6014] Unused sequential element hidden_z_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:843]
+WARNING: [Synth 8-6014] Unused sequential element hidden_act_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:845]
+WARNING: [Synth 8-6014] Unused sequential element lane_hidden_idx_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:873]
+WARNING: [Synth 8-6014] Unused sequential element lane_back_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:961]
+WARNING: [Synth 8-6014] Unused sequential element m_next_wide_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1051]
+WARNING: [Synth 8-6014] Unused sequential element v_raw_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1053]
+WARNING: [Synth 8-6014] Unused sequential element v_hat_raw_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1056]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_trial_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1068]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_square_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1069]
+WARNING: [Synth 8-6014] Unused sequential element sqrt_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1071]
+WARNING: [Synth 8-6014] Unused sequential element div_rem_shift_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1103]
+WARNING: [Synth 8-6014] Unused sequential element div_quot_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1104]
+WARNING: [Synth 8-6014] Unused sequential element div_rem_next_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1106]
+WARNING: [Synth 8-6014] Unused sequential element master_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1126]
+WARNING: [Synth 8-6014] Unused sequential element p_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1127]
+WARNING: [Synth 8-6014] Unused sequential element m_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1128]
+WARNING: [Synth 8-6014] Unused sequential element v_tmp_reg was removed.  [C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/rtl/Adam_Equalizer_Core_v9.v:1129]
+WARNING: [Synth 8-4767] Trying to implement RAM 'w1_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has too many ports (16). Maximum supported = 16. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "w1_mem_reg" dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'back_base_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "back_base_mem_reg" dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'grad_w2_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "grad_w2_reg" dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'grad_b1_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "grad_b1_reg" dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'w2_mem_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has too many ports (16). Maximum supported = 16. 
+	2: No valid read/write found for RAM. 
+RAM "w2_mem_reg" dissolved into registers
+WARNING: [Synth 8-4767] Trying to implement RAM 'grad_w1_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons.
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "grad_w1_reg" dissolved into registers
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:12:50 ; elapsed = 00:17:08 . Memory (MB): peak = 9383.777 ; gain = 8863.531
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:14:48 ; elapsed = 00:19:39 . Memory (MB): peak = 9383.777 ; gain = 8863.531
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvu9p-flga2104-2L-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:14:48 ; elapsed = 00:19:39 . Memory (MB): peak = 9383.777 ; gain = 8863.531
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xcvu9p-flga2104-2L-e

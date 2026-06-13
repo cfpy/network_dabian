@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Tue May  5 02:36:51 2026
+# Process ID: 26296
+# Current directory: C:/Users/19145/Desktop/dc_codex/shaolu
+# Command line: vivado.exe -mode batch -source C:\Users\19145\Desktop\dc_codex\shaolu\tools\build_lightdata_real_0p5km_0dbm_ila_bit.tcl -log C:\Users\19145\Desktop\dc_codex\shaolu\lightdata_real_0p5km_0dbm_ila_project\outputs\vivado_build.log -journal C:\Users\19145\Desktop\dc_codex\shaolu\lightdata_real_0p5km_0dbm_ila_project\outputs\vivado_build.jou
+# Log file: C:/Users/19145/Desktop/dc_codex/shaolu/lightdata_real_0p5km_0dbm_ila_project/outputs/vivado_build.log
+# Journal file: C:\Users\19145\Desktop\dc_codex\shaolu\lightdata_real_0p5km_0dbm_ila_project\outputs\vivado_build.jou
+# Running On        :Yangchaoyi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26200
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency     :2803 MHz
+# CPU Physical cores:14
+# CPU Logical cores :20
+# Host memory       :25551 MB
+# Swap memory       :29614 MB
+# Total Virtual     :55166 MB
+# Available Virtual :31612 MB
+#-----------------------------------------------------------
+source {C:\Users\19145\Desktop\dc_codex\shaolu\tools\build_lightdata_real_0p5km_0dbm_ila_bit.tcl}

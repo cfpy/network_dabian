@@ -1,0 +1,19 @@
+Equalization BER comparison
+train_windows=9930
+valid_symbols=200000
+center_tap_index=35
+pam4_level_centers=[-0.9551482059282371, 0.09140233722871452, 1.1375, 2.83579766536965]
+pam4_level_counts=[2564, 2396, 2400, 2570]
+pam4_thresholds=[-0.4318729343497613, 0.6144511686143572, 1.9866488326848248]
+noeq_symbol_error=147652
+noeq_bit_error=198094
+noeq_ber=0.495235
+post_symbol_error=170
+post_bit_error=170
+post_ber=0.000425
+ber_reduction_factor=1165.258824
+confusion_rows_truth_cols_pred=
+25769 5 5 25021
+24369 0 0 24430
+24008 267 300 24188
+25154 88 117 26279

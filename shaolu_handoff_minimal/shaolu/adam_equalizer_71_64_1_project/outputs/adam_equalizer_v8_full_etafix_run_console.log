@@ -1,0 +1,241 @@
+
+****** xsim v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Wed May 20 20:56:17 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/Adam_Equalizer_v8_full_etafix_tb_behav/xsim_script.tcl
+# xsim {Adam_Equalizer_v8_full_etafix_tb_behav} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+ADAM_v8_PROGRESS epoch=1 batch_count=20 sample_count=9930 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=971480795000
+ADAM_v8_PROGRESS epoch=2 batch_count=40 sample_count=19860 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=1942915995000
+ADAM_v8_PROGRESS epoch=3 batch_count=60 sample_count=29790 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=2914351195000
+ADAM_v8_PROGRESS epoch=4 batch_count=80 sample_count=39720 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=3885786395000
+ADAM_v8_PROGRESS epoch=5 batch_count=100 sample_count=49650 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=4857221595000
+ADAM_v8_PROGRESS epoch=6 batch_count=120 sample_count=59580 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=5828656795000
+ADAM_v8_PROGRESS epoch=7 batch_count=140 sample_count=69510 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=6800091995000
+ADAM_v8_PROGRESS epoch=8 batch_count=160 sample_count=79440 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=7771527195000
+ADAM_v8_PROGRESS epoch=9 batch_count=180 sample_count=89370 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=8742962395000
+ADAM_v8_PROGRESS epoch=10 batch_count=200 sample_count=99300 subset_validations=0 lr_decay_count=0 early_stop=0 sim_time=9714397595000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=1734 bit_errors=1748 best_bit_errors=1748 sim_time=10097537435000
+ADAM_v8_PROGRESS epoch=11 batch_count=220 sample_count=109230 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=11069018085000
+ADAM_v8_PROGRESS epoch=12 batch_count=240 sample_count=119160 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=12040453285000
+ADAM_v8_PROGRESS epoch=13 batch_count=260 sample_count=129090 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=13011888485000
+ADAM_v8_PROGRESS epoch=14 batch_count=280 sample_count=139020 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=13983323685000
+ADAM_v8_PROGRESS epoch=15 batch_count=300 sample_count=148950 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=14954758885000
+ADAM_v8_PROGRESS epoch=16 batch_count=320 sample_count=158880 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=15926194085000
+ADAM_v8_PROGRESS epoch=17 batch_count=340 sample_count=168810 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=16897629285000
+ADAM_v8_PROGRESS epoch=18 batch_count=360 sample_count=178740 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=17869064485000
+ADAM_v8_PROGRESS epoch=19 batch_count=380 sample_count=188670 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=18840499685000
+ADAM_v8_PROGRESS epoch=20 batch_count=400 sample_count=198600 subset_validations=1 lr_decay_count=0 early_stop=0 sim_time=19811934885000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=15 bit_errors=15 best_bit_errors=15 sim_time=20195074725000
+ADAM_v8_PROGRESS epoch=21 batch_count=420 sample_count=208530 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=21166555375000
+ADAM_v8_PROGRESS epoch=22 batch_count=440 sample_count=218460 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=22137990575000
+ADAM_v8_PROGRESS epoch=23 batch_count=460 sample_count=228390 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=23109425775000
+ADAM_v8_PROGRESS epoch=24 batch_count=480 sample_count=238320 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=24080860975000
+ADAM_v8_PROGRESS epoch=25 batch_count=500 sample_count=248250 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=25052296175000
+ADAM_v8_PROGRESS epoch=26 batch_count=520 sample_count=258180 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=26023731375000
+ADAM_v8_PROGRESS epoch=27 batch_count=540 sample_count=268110 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=26995166575000
+ADAM_v8_PROGRESS epoch=28 batch_count=560 sample_count=278040 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=27966601775000
+ADAM_v8_PROGRESS epoch=29 batch_count=580 sample_count=287970 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=28938036975000
+ADAM_v8_PROGRESS epoch=30 batch_count=600 sample_count=297900 subset_validations=2 lr_decay_count=0 early_stop=0 sim_time=29909472175000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=9 bit_errors=9 best_bit_errors=9 sim_time=30292612015000
+ADAM_v8_PROGRESS epoch=31 batch_count=620 sample_count=307830 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=31264092665000
+ADAM_v8_PROGRESS epoch=32 batch_count=640 sample_count=317760 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=32235527865000
+ADAM_v8_PROGRESS epoch=33 batch_count=660 sample_count=327690 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=33206963065000
+ADAM_v8_PROGRESS epoch=34 batch_count=680 sample_count=337620 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=34178398265000
+ADAM_v8_PROGRESS epoch=35 batch_count=700 sample_count=347550 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=35149833465000
+ADAM_v8_PROGRESS epoch=36 batch_count=720 sample_count=357480 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=36121268665000
+ADAM_v8_PROGRESS epoch=37 batch_count=740 sample_count=367410 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=37092703865000
+ADAM_v8_PROGRESS epoch=38 batch_count=760 sample_count=377340 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=38064139065000
+ADAM_v8_PROGRESS epoch=39 batch_count=780 sample_count=387270 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=39035574265000
+ADAM_v8_PROGRESS epoch=40 batch_count=800 sample_count=397200 subset_validations=3 lr_decay_count=0 early_stop=0 sim_time=40007009465000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=6 bit_errors=6 best_bit_errors=6 sim_time=40390149305000
+ADAM_v8_PROGRESS epoch=41 batch_count=820 sample_count=407130 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=41361629955000
+ADAM_v8_PROGRESS epoch=42 batch_count=840 sample_count=417060 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=42333065155000
+ADAM_v8_PROGRESS epoch=43 batch_count=860 sample_count=426990 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=43304500355000
+ADAM_v8_PROGRESS epoch=44 batch_count=880 sample_count=436920 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=44275935555000
+ADAM_v8_PROGRESS epoch=45 batch_count=900 sample_count=446850 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=45247370755000
+ADAM_v8_PROGRESS epoch=46 batch_count=920 sample_count=456780 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=46218805955000
+ADAM_v8_PROGRESS epoch=47 batch_count=940 sample_count=466710 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=47190241155000
+ADAM_v8_PROGRESS epoch=48 batch_count=960 sample_count=476640 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=48161676355000
+ADAM_v8_PROGRESS epoch=49 batch_count=980 sample_count=486570 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=49133111555000
+ADAM_v8_PROGRESS epoch=50 batch_count=1000 sample_count=496500 subset_validations=4 lr_decay_count=0 early_stop=0 sim_time=50104546755000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=7 bit_errors=7 best_bit_errors=6 sim_time=50487686595000
+ADAM_v8_PROGRESS epoch=51 batch_count=1020 sample_count=506430 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=51459121805000
+ADAM_v8_PROGRESS epoch=52 batch_count=1040 sample_count=516360 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=52430557005000
+ADAM_v8_PROGRESS epoch=53 batch_count=1060 sample_count=526290 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=53401992205000
+ADAM_v8_PROGRESS epoch=54 batch_count=1080 sample_count=536220 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=54373427405000
+ADAM_v8_PROGRESS epoch=55 batch_count=1100 sample_count=546150 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=55344862605000
+ADAM_v8_PROGRESS epoch=56 batch_count=1120 sample_count=556080 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=56316297805000
+ADAM_v8_PROGRESS epoch=57 batch_count=1140 sample_count=566010 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=57287733005000
+ADAM_v8_PROGRESS epoch=58 batch_count=1160 sample_count=575940 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=58259168205000
+ADAM_v8_PROGRESS epoch=59 batch_count=1180 sample_count=585870 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=59230603405000
+ADAM_v8_PROGRESS epoch=60 batch_count=1200 sample_count=595800 subset_validations=5 lr_decay_count=0 early_stop=0 sim_time=60202038605000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=3 bit_errors=3 best_bit_errors=3 sim_time=60585178445000
+ADAM_v8_PROGRESS epoch=61 batch_count=1220 sample_count=605730 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=61556659095000
+ADAM_v8_PROGRESS epoch=62 batch_count=1240 sample_count=615660 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=62528094295000
+ADAM_v8_PROGRESS epoch=63 batch_count=1260 sample_count=625590 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=63499529495000
+ADAM_v8_PROGRESS epoch=64 batch_count=1280 sample_count=635520 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=64470964695000
+ADAM_v8_PROGRESS epoch=65 batch_count=1300 sample_count=645450 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=65442399895000
+ADAM_v8_PROGRESS epoch=66 batch_count=1320 sample_count=655380 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=66413835095000
+ADAM_v8_PROGRESS epoch=67 batch_count=1340 sample_count=665310 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=67385270295000
+ADAM_v8_PROGRESS epoch=68 batch_count=1360 sample_count=675240 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=68356705495000
+ADAM_v8_PROGRESS epoch=69 batch_count=1380 sample_count=685170 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=69328140695000
+ADAM_v8_PROGRESS epoch=70 batch_count=1400 sample_count=695100 subset_validations=6 lr_decay_count=0 early_stop=0 sim_time=70299575895000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=4 bit_errors=4 best_bit_errors=3 sim_time=70682715735000
+ADAM_v8_PROGRESS epoch=71 batch_count=1420 sample_count=705030 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=71654150945000
+ADAM_v8_PROGRESS epoch=72 batch_count=1440 sample_count=714960 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=72625586145000
+ADAM_v8_PROGRESS epoch=73 batch_count=1460 sample_count=724890 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=73597021345000
+ADAM_v8_PROGRESS epoch=74 batch_count=1480 sample_count=734820 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=74568456545000
+ADAM_v8_PROGRESS epoch=75 batch_count=1500 sample_count=744750 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=75539891745000
+ADAM_v8_PROGRESS epoch=76 batch_count=1520 sample_count=754680 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=76511326945000
+ADAM_v8_PROGRESS epoch=77 batch_count=1540 sample_count=764610 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=77482762145000
+ADAM_v8_PROGRESS epoch=78 batch_count=1560 sample_count=774540 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=78454197345000
+ADAM_v8_PROGRESS epoch=79 batch_count=1580 sample_count=784470 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=79425632545000
+ADAM_v8_PROGRESS epoch=80 batch_count=1600 sample_count=794400 subset_validations=7 lr_decay_count=0 early_stop=0 sim_time=80397067745000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=3 bit_errors=3 best_bit_errors=3 sim_time=80780207585000
+ADAM_v8_PROGRESS epoch=81 batch_count=1620 sample_count=804330 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=81751642795000
+ADAM_v8_PROGRESS epoch=82 batch_count=1640 sample_count=814260 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=82723077995000
+ADAM_v8_PROGRESS epoch=83 batch_count=1660 sample_count=824190 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=83694513195000
+ADAM_v8_PROGRESS epoch=84 batch_count=1680 sample_count=834120 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=84665948395000
+ADAM_v8_PROGRESS epoch=85 batch_count=1700 sample_count=844050 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=85637383595000
+ADAM_v8_PROGRESS epoch=86 batch_count=1720 sample_count=853980 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=86608818795000
+ADAM_v8_PROGRESS epoch=87 batch_count=1740 sample_count=863910 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=87580253995000
+ADAM_v8_PROGRESS epoch=88 batch_count=1760 sample_count=873840 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=88551689195000
+ADAM_v8_PROGRESS epoch=89 batch_count=1780 sample_count=883770 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=89523124395000
+ADAM_v8_PROGRESS epoch=90 batch_count=1800 sample_count=893700 subset_validations=8 lr_decay_count=0 early_stop=0 sim_time=90494559595000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=1 bit_errors=1 best_bit_errors=1 sim_time=90877699435000
+ADAM_v8_PROGRESS epoch=91 batch_count=1820 sample_count=903630 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=91849180085000
+ADAM_v8_PROGRESS epoch=92 batch_count=1840 sample_count=913560 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=92820615285000
+ADAM_v8_PROGRESS epoch=93 batch_count=1860 sample_count=923490 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=93792050485000
+ADAM_v8_PROGRESS epoch=94 batch_count=1880 sample_count=933420 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=94763485685000
+ADAM_v8_PROGRESS epoch=95 batch_count=1900 sample_count=943350 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=95734920885000
+ADAM_v8_PROGRESS epoch=96 batch_count=1920 sample_count=953280 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=96706356085000
+ADAM_v8_PROGRESS epoch=97 batch_count=1940 sample_count=963210 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=97677791285000
+ADAM_v8_PROGRESS epoch=98 batch_count=1960 sample_count=973140 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=98649226485000
+ADAM_v8_PROGRESS epoch=99 batch_count=1980 sample_count=983070 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=99620661685000
+ADAM_v8_PROGRESS epoch=100 batch_count=2000 sample_count=993000 subset_validations=9 lr_decay_count=0 early_stop=0 sim_time=100592096885000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=12 bit_errors=12 best_bit_errors=1 sim_time=100975236725000
+ADAM_v8_PROGRESS epoch=101 batch_count=2020 sample_count=1002930 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=101946671935000
+ADAM_v8_PROGRESS epoch=102 batch_count=2040 sample_count=1012860 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=102918107135000
+ADAM_v8_PROGRESS epoch=103 batch_count=2060 sample_count=1022790 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=103889542335000
+ADAM_v8_PROGRESS epoch=104 batch_count=2080 sample_count=1032720 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=104860977535000
+ADAM_v8_PROGRESS epoch=105 batch_count=2100 sample_count=1042650 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=105832412735000
+ADAM_v8_PROGRESS epoch=106 batch_count=2120 sample_count=1052580 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=106803847935000
+ADAM_v8_PROGRESS epoch=107 batch_count=2140 sample_count=1062510 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=107775283135000
+ADAM_v8_PROGRESS epoch=108 batch_count=2160 sample_count=1072440 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=108746718335000
+ADAM_v8_PROGRESS epoch=109 batch_count=2180 sample_count=1082370 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=109718153535000
+ADAM_v8_PROGRESS epoch=110 batch_count=2200 sample_count=1092300 subset_validations=10 lr_decay_count=0 early_stop=0 sim_time=110689588735000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=2 bit_errors=2 best_bit_errors=1 sim_time=111072728575000
+ADAM_v8_PROGRESS epoch=111 batch_count=2220 sample_count=1102230 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=112044163785000
+ADAM_v8_PROGRESS epoch=112 batch_count=2240 sample_count=1112160 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=113015598985000
+ADAM_v8_PROGRESS epoch=113 batch_count=2260 sample_count=1122090 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=113987034185000
+ADAM_v8_PROGRESS epoch=114 batch_count=2280 sample_count=1132020 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=114958469385000
+ADAM_v8_PROGRESS epoch=115 batch_count=2300 sample_count=1141950 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=115929904585000
+ADAM_v8_PROGRESS epoch=116 batch_count=2320 sample_count=1151880 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=116901339785000
+ADAM_v8_PROGRESS epoch=117 batch_count=2340 sample_count=1161810 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=117872774985000
+ADAM_v8_PROGRESS epoch=118 batch_count=2360 sample_count=1171740 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=118844210185000
+ADAM_v8_PROGRESS epoch=119 batch_count=2380 sample_count=1181670 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=119815645385000
+ADAM_v8_PROGRESS epoch=120 batch_count=2400 sample_count=1191600 subset_validations=11 lr_decay_count=0 early_stop=0 sim_time=120787080585000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=2 bit_errors=2 best_bit_errors=1 sim_time=121170220425000
+ADAM_v8_PROGRESS epoch=121 batch_count=2420 sample_count=1201530 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=122141655635000
+ADAM_v8_PROGRESS epoch=122 batch_count=2440 sample_count=1211460 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=123113090835000
+ADAM_v8_PROGRESS epoch=123 batch_count=2460 sample_count=1221390 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=124084526035000
+ADAM_v8_PROGRESS epoch=124 batch_count=2480 sample_count=1231320 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=125055961235000
+ADAM_v8_PROGRESS epoch=125 batch_count=2500 sample_count=1241250 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=126027396435000
+ADAM_v8_PROGRESS epoch=126 batch_count=2520 sample_count=1251180 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=126998831635000
+ADAM_v8_PROGRESS epoch=127 batch_count=2540 sample_count=1261110 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=127970266835000
+ADAM_v8_PROGRESS epoch=128 batch_count=2560 sample_count=1271040 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=128941702035000
+ADAM_v8_PROGRESS epoch=129 batch_count=2580 sample_count=1280970 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=129913137235000
+ADAM_v8_PROGRESS epoch=130 batch_count=2600 sample_count=1290900 subset_validations=12 lr_decay_count=1 early_stop=0 sim_time=130884572435000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=8 bit_errors=9 best_bit_errors=1 sim_time=131267712275000
+ADAM_v8_PROGRESS epoch=131 batch_count=2620 sample_count=1300830 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=132239147485000
+ADAM_v8_PROGRESS epoch=132 batch_count=2640 sample_count=1310760 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=133210582685000
+ADAM_v8_PROGRESS epoch=133 batch_count=2660 sample_count=1320690 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=134182017885000
+ADAM_v8_PROGRESS epoch=134 batch_count=2680 sample_count=1330620 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=135153453085000
+ADAM_v8_PROGRESS epoch=135 batch_count=2700 sample_count=1340550 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=136124888285000
+ADAM_v8_PROGRESS epoch=136 batch_count=2720 sample_count=1350480 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=137096323485000
+ADAM_v8_PROGRESS epoch=137 batch_count=2740 sample_count=1360410 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=138067758685000
+ADAM_v8_PROGRESS epoch=138 batch_count=2760 sample_count=1370340 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=139039193885000
+ADAM_v8_PROGRESS epoch=139 batch_count=2780 sample_count=1380270 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=140010629085000
+ADAM_v8_PROGRESS epoch=140 batch_count=2800 sample_count=1390200 subset_validations=13 lr_decay_count=1 early_stop=0 sim_time=140982064285000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=2 bit_errors=2 best_bit_errors=1 sim_time=141365204125000
+ADAM_v8_PROGRESS epoch=141 batch_count=2820 sample_count=1400130 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=142336639335000
+ADAM_v8_PROGRESS epoch=142 batch_count=2840 sample_count=1410060 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=143308074535000
+ADAM_v8_PROGRESS epoch=143 batch_count=2860 sample_count=1419990 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=144279509735000
+ADAM_v8_PROGRESS epoch=144 batch_count=2880 sample_count=1429920 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=145250944935000
+ADAM_v8_PROGRESS epoch=145 batch_count=2900 sample_count=1439850 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=146222380135000
+ADAM_v8_PROGRESS epoch=146 batch_count=2920 sample_count=1449780 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=147193815335000
+ADAM_v8_PROGRESS epoch=147 batch_count=2940 sample_count=1459710 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=148165250535000
+ADAM_v8_PROGRESS epoch=148 batch_count=2960 sample_count=1469640 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=149136685735000
+ADAM_v8_PROGRESS epoch=149 batch_count=2980 sample_count=1479570 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=150108120935000
+ADAM_v8_PROGRESS epoch=150 batch_count=3000 sample_count=1489500 subset_validations=14 lr_decay_count=1 early_stop=0 sim_time=151079556135000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=3 bit_errors=3 best_bit_errors=1 sim_time=151462695975000
+ADAM_v8_PROGRESS epoch=151 batch_count=3020 sample_count=1499430 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=152434131185000
+ADAM_v8_PROGRESS epoch=152 batch_count=3040 sample_count=1509360 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=153405566385000
+ADAM_v8_PROGRESS epoch=153 batch_count=3060 sample_count=1519290 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=154377001585000
+ADAM_v8_PROGRESS epoch=154 batch_count=3080 sample_count=1529220 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=155348436785000
+ADAM_v8_PROGRESS epoch=155 batch_count=3100 sample_count=1539150 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=156319871985000
+ADAM_v8_PROGRESS epoch=156 batch_count=3120 sample_count=1549080 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=157291307185000
+ADAM_v8_PROGRESS epoch=157 batch_count=3140 sample_count=1559010 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=158262742385000
+ADAM_v8_PROGRESS epoch=158 batch_count=3160 sample_count=1568940 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=159234177585000
+ADAM_v8_PROGRESS epoch=159 batch_count=3180 sample_count=1578870 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=160205612785000
+ADAM_v8_PROGRESS epoch=160 batch_count=3200 sample_count=1588800 subset_validations=15 lr_decay_count=2 early_stop=0 sim_time=161177047985000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=8 bit_errors=9 best_bit_errors=1 sim_time=161560187825000
+ADAM_v8_PROGRESS epoch=161 batch_count=3220 sample_count=1598730 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=162531623035000
+ADAM_v8_PROGRESS epoch=162 batch_count=3240 sample_count=1608660 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=163503058235000
+ADAM_v8_PROGRESS epoch=163 batch_count=3260 sample_count=1618590 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=164474493435000
+ADAM_v8_PROGRESS epoch=164 batch_count=3280 sample_count=1628520 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=165445928635000
+ADAM_v8_PROGRESS epoch=165 batch_count=3300 sample_count=1638450 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=166417363835000
+ADAM_v8_PROGRESS epoch=166 batch_count=3320 sample_count=1648380 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=167388799035000
+ADAM_v8_PROGRESS epoch=167 batch_count=3340 sample_count=1658310 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=168360234235000
+ADAM_v8_PROGRESS epoch=168 batch_count=3360 sample_count=1668240 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=169331669435000
+ADAM_v8_PROGRESS epoch=169 batch_count=3380 sample_count=1678170 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=170303104635000
+ADAM_v8_PROGRESS epoch=170 batch_count=3400 sample_count=1688100 subset_validations=16 lr_decay_count=2 early_stop=0 sim_time=171274539835000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=2 bit_errors=2 best_bit_errors=1 sim_time=171657679675000
+ADAM_v8_PROGRESS epoch=171 batch_count=3420 sample_count=1698030 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=172629114885000
+ADAM_v8_PROGRESS epoch=172 batch_count=3440 sample_count=1707960 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=173600550085000
+ADAM_v8_PROGRESS epoch=173 batch_count=3460 sample_count=1717890 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=174571985285000
+ADAM_v8_PROGRESS epoch=174 batch_count=3480 sample_count=1727820 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=175543420485000
+ADAM_v8_PROGRESS epoch=175 batch_count=3500 sample_count=1737750 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=176514855685000
+ADAM_v8_PROGRESS epoch=176 batch_count=3520 sample_count=1747680 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=177486290885000
+ADAM_v8_PROGRESS epoch=177 batch_count=3540 sample_count=1757610 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=178457726085000
+ADAM_v8_PROGRESS epoch=178 batch_count=3560 sample_count=1767540 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=179429161285000
+ADAM_v8_PROGRESS epoch=179 batch_count=3580 sample_count=1777470 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=180400596485000
+ADAM_v8_PROGRESS epoch=180 batch_count=3600 sample_count=1787400 subset_validations=17 lr_decay_count=2 early_stop=0 sim_time=181372031685000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=2 bit_errors=2 best_bit_errors=1 sim_time=181755171525000
+ADAM_v8_PROGRESS epoch=181 batch_count=3620 sample_count=1797330 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=182726606735000
+ADAM_v8_PROGRESS epoch=182 batch_count=3640 sample_count=1807260 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=183698041935000
+ADAM_v8_PROGRESS epoch=183 batch_count=3660 sample_count=1817190 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=184669477135000
+ADAM_v8_PROGRESS epoch=184 batch_count=3680 sample_count=1827120 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=185640912335000
+ADAM_v8_PROGRESS epoch=185 batch_count=3700 sample_count=1837050 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=186612347535000
+ADAM_v8_PROGRESS epoch=186 batch_count=3720 sample_count=1846980 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=187583782735000
+ADAM_v8_PROGRESS epoch=187 batch_count=3740 sample_count=1856910 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=188555217935000
+ADAM_v8_PROGRESS epoch=188 batch_count=3760 sample_count=1866840 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=189526653135000
+ADAM_v8_PROGRESS epoch=189 batch_count=3780 sample_count=1876770 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=190498088335000
+ADAM_v8_PROGRESS epoch=190 batch_count=3800 sample_count=1886700 subset_validations=18 lr_decay_count=3 early_stop=0 sim_time=191469523535000
+ADAM_v8_VALIDATE_DONE phase=1 checked=8192 symbol_errors=9 bit_errors=10 best_bit_errors=1 sim_time=191852663375000
+ADAM_v8_PROGRESS epoch=191 batch_count=3820 sample_count=1896630 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=192824098585000
+ADAM_v8_PROGRESS epoch=192 batch_count=3840 sample_count=1906560 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=193795533785000
+ADAM_v8_PROGRESS epoch=193 batch_count=3860 sample_count=1916490 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=194766968985000
+ADAM_v8_PROGRESS epoch=194 batch_count=3880 sample_count=1926420 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=195738404185000
+ADAM_v8_PROGRESS epoch=195 batch_count=3900 sample_count=1936350 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=196709839385000
+ADAM_v8_PROGRESS epoch=196 batch_count=3920 sample_count=1946280 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=197681274585000
+ADAM_v8_PROGRESS epoch=197 batch_count=3940 sample_count=1956210 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=198652709785000
+ADAM_v8_PROGRESS epoch=198 batch_count=3960 sample_count=1966140 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=199624144985000
+ADAM_v8_PROGRESS epoch=199 batch_count=3980 sample_count=1976070 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=200595580185000
+ADAM_v8_PROGRESS epoch=200 batch_count=4000 sample_count=1986000 subset_validations=19 lr_decay_count=3 early_stop=0 sim_time=201567015385000
+ADAM_v8_VALIDATE_DONE phase=0 checked=200000 symbol_errors=170 bit_errors=170 best_bit_errors=1 sim_time=210921060835000
+ADAM_v8_SUMMARY epoch_count=200 batch_count=4000 sample_count=1986000 subset_validations=19 early_stop=0 lr_decay_count=3 eta_q16_current=2097 best_epoch=90 best_bit_error_count=1 final_valid_bit_error_count=170
+ADAM_v8_FINAL valid_checked_count=200000 valid_symbol_error_count=170 valid_bit_error_count=170 final_checksum=0xffde5e0c cycle_count_last=21092106067 weight_mismatch=0 master_mismatch=0 adam_state_mismatch=0 best_mismatch=0 count_mismatch=0
+TEST_PASSED
+$finish called at time : 210921060935 ns : File "C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/sim/Adam_Equalizer_v8_smoke_tb.v" Line 456
+run: Time (s): cpu = 00:00:12 ; elapsed = 10:27:23 . Memory (MB): peak = 222.457 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 67424 KB (Peak: 67424 KB), Simulation CPU Usage: 34704624 ms
+INFO: [Common 17-206] Exiting xsim at Thu May 21 07:23:41 2026...

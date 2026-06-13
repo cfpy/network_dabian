@@ -1,0 +1,795 @@
+`timescale 1ns/1ps
+
+module Adam_Equalizer_Core_v3 #(
+    parameter integer TOTAL_TAP = 71,
+    parameter integer N_HIDDEN = 64,
+    parameter integer LANES = 16,
+    parameter integer DATA_WIDTH = 12,
+    parameter integer STATE_WIDTH = 32,
+    parameter integer BATCH_SIZE = 64,
+    parameter integer NUM_BATCHES = 4,
+    parameter integer TRAIN_SAMPLES = 256,
+    parameter integer SAMPLE_IDX_WIDTH = 8,
+    parameter integer SCALE_SHIFT_H = 9,
+    parameter integer SCALE_SHIFT_O = 11,
+    parameter integer LEAKY_DEN = 100,
+    parameter X_TRAIN_FILE = "x_train_packed.mem",
+    parameter Y_TRAIN_FILE = "y_train.mem",
+    parameter W1_INIT_FILE = "w1_init.mem",
+    parameter W2_INIT_FILE = "w2_init.mem",
+    parameter B1_INIT_FILE = "b1_init.mem",
+    parameter B2_INIT_FILE = "b2_init.mem"
+) (
+    input  wire clk,
+    input  wire rst,
+    input  wire start,
+    output reg  busy,
+    output reg  done,
+    output reg  sample_done,
+    output reg  batch_done,
+    output reg  [SAMPLE_IDX_WIDTH-1:0] sample_index_done,
+    output reg  [7:0] batch_count,
+    output reg  [15:0] sample_count,
+    output reg  signed [15:0] output_before_q,
+    output reg  signed [15:0] debug_delta2_q,
+    output reg  signed [DATA_WIDTH-1:0] debug_hidden0_q,
+    output reg  [63:0] mse_accum,
+    output reg  [31:0] cycle_count_last,
+    output reg  [31:0] final_checksum
+);
+    localparam integer W1_DEPTH = TOTAL_TAP * N_HIDDEN;
+    localparam integer INPUT_VEC_WIDTH = TOTAL_TAP * DATA_WIDTH;
+
+    localparam [5:0] S_IDLE             = 6'd0;
+    localparam [5:0] S_CLEAR            = 6'd1;
+    localparam [5:0] S_HIDDEN_INIT      = 6'd2;
+    localparam [5:0] S_HIDDEN_MAC       = 6'd3;
+    localparam [5:0] S_HIDDEN_STORE     = 6'd4;
+    localparam [5:0] S_OUTPUT_INIT      = 6'd5;
+    localparam [5:0] S_OUTPUT_MAC       = 6'd6;
+    localparam [5:0] S_DELTA            = 6'd7;
+    localparam [5:0] S_ACCUM_W2B1       = 6'd8;
+    localparam [5:0] S_ACCUM_W1         = 6'd9;
+    localparam [5:0] S_NEXT_SAMPLE      = 6'd10;
+    localparam [5:0] S_UPDATE_LOAD      = 6'd11;
+    localparam [5:0] S_UPDATE_MV        = 6'd12;
+    localparam [5:0] S_UPDATE_SQRT_INIT = 6'd13;
+    localparam [5:0] S_UPDATE_SQRT_STEP = 6'd14;
+    localparam [5:0] S_UPDATE_DIV_INIT  = 6'd15;
+    localparam [5:0] S_UPDATE_DIV_STEP  = 6'd16;
+    localparam [5:0] S_UPDATE_FINISH    = 6'd17;
+    localparam [5:0] S_NEXT_BATCH       = 6'd18;
+    localparam [5:0] S_DONE             = 6'd19;
+
+    localparam [1:0] UPD_B2 = 2'd0;
+    localparam [1:0] UPD_W2 = 2'd1;
+    localparam [1:0] UPD_B1 = 2'd2;
+    localparam [1:0] UPD_W1 = 2'd3;
+
+    reg [5:0] state;
+    reg [SAMPLE_IDX_WIDTH-1:0] sample_idx;
+    reg [7:0] sample_in_batch;
+    reg [7:0] batch_idx;
+    reg [12:0] flat_idx;
+    reg [7:0] hidden_idx;
+    reg [7:0] tap_idx;
+    reg [31:0] cycle_counter;
+    reg signed [63:0] hidden_acc_scalar;
+    reg signed [63:0] output_acc;
+    reg signed [15:0] target_q;
+    reg signed [15:0] delta2_q;
+    reg signed [63:0] back_tmp;
+    reg signed [63:0] grad_b2;
+    reg [31:0] checksum_accum;
+
+    (* ram_style = "block" *) reg [INPUT_VEC_WIDTH-1:0] x_rom [0:TRAIN_SAMPLES-1];
+    (* ram_style = "block" *) reg [1:0] y_rom [0:TRAIN_SAMPLES-1];
+    (* ram_style = "block" *) reg signed [DATA_WIDTH-1:0] w1_mem [0:W1_DEPTH-1];
+    (* ram_style = "block" *) reg signed [63:0] grad_w1 [0:W1_DEPTH-1];
+    (* ram_style = "block" *) reg signed [STATE_WIDTH-1:0] m_w1 [0:W1_DEPTH-1];
+    (* ram_style = "block" *) reg [STATE_WIDTH-1:0] v_w1 [0:W1_DEPTH-1];
+
+    reg signed [DATA_WIDTH-1:0] w2_mem [0:N_HIDDEN-1];
+    reg signed [DATA_WIDTH-1:0] b1_mem [0:N_HIDDEN-1];
+    reg signed [DATA_WIDTH-1:0] b2_mem [0:0];
+    reg signed [63:0] grad_w2 [0:N_HIDDEN-1];
+    reg signed [63:0] grad_b1 [0:N_HIDDEN-1];
+    reg signed [STATE_WIDTH-1:0] m_w2 [0:N_HIDDEN-1];
+    reg signed [STATE_WIDTH-1:0] m_b1 [0:N_HIDDEN-1];
+    reg signed [STATE_WIDTH-1:0] m_b2 [0:0];
+    reg [STATE_WIDTH-1:0] v_w2 [0:N_HIDDEN-1];
+    reg [STATE_WIDTH-1:0] v_b1 [0:N_HIDDEN-1];
+    reg [STATE_WIDTH-1:0] v_b2 [0:0];
+    reg signed [DATA_WIDTH-1:0] hidden_mem [0:N_HIDDEN-1];
+    reg signed [DATA_WIDTH-1:0] z1_mem [0:N_HIDDEN-1];
+    reg signed [63:0] back_base_mem [0:N_HIDDEN-1];
+
+    reg signed [63:0] avg_tmp;
+    reg signed [STATE_WIDTH-1:0] m_tmp;
+    reg [STATE_WIDTH-1:0] v_tmp;
+    reg signed [DATA_WIDTH-1:0] p_tmp;
+    reg signed [63:0] delta_tmp;
+    reg [31:0] checksum_tmp;
+    reg [63:0] v_raw_tmp;
+    reg signed [DATA_WIDTH-1:0] hidden_z_tmp;
+    reg signed [DATA_WIDTH-1:0] hidden_act_tmp;
+
+    reg [1:0] update_target;
+    reg signed [DATA_WIDTH-1:0] upd_param_old;
+    reg signed [STATE_WIDTH-1:0] upd_m_old;
+    reg [STATE_WIDTH-1:0] upd_v_old;
+    reg signed [63:0] upd_grad_avg;
+    reg signed [DATA_WIDTH-1:0] upd_param_next;
+    reg signed [STATE_WIDTH-1:0] upd_m_next;
+    reg [STATE_WIDTH-1:0] upd_v_next;
+    reg signed [63:0] upd_delta_signed;
+    reg [31:0] sqrt_root;
+    reg [4:0] sqrt_bit;
+    reg [31:0] sqrt_trial_tmp;
+    reg [31:0] sqrt_next_tmp;
+    reg [63:0] sqrt_square_tmp;
+    reg [63:0] div_abs_num;
+    reg [31:0] div_denom;
+    reg [63:0] div_quot;
+    reg [63:0] div_rem;
+    reg [5:0] div_bit;
+    reg div_sign;
+    reg signed [63:0] m_next_wide_tmp;
+    reg [64:0] div_rem_shift_tmp;
+    reg [63:0] div_rem_next_tmp;
+    reg [63:0] div_quot_next_tmp;
+
+    integer i;
+
+    initial begin
+        $readmemb(X_TRAIN_FILE, x_rom);
+        $readmemb(Y_TRAIN_FILE, y_rom);
+        $readmemb(W1_INIT_FILE, w1_mem);
+        $readmemb(W2_INIT_FILE, w2_mem);
+        $readmemb(B1_INIT_FILE, b1_mem);
+        $readmemb(B2_INIT_FILE, b2_mem);
+        for (i = 0; i < W1_DEPTH; i = i + 1) begin
+            grad_w1[i] = 64'sd0;
+            m_w1[i] = {STATE_WIDTH{1'b0}};
+            v_w1[i] = {STATE_WIDTH{1'b0}};
+        end
+        for (i = 0; i < N_HIDDEN; i = i + 1) begin
+            grad_w2[i] = 64'sd0;
+            grad_b1[i] = 64'sd0;
+            m_w2[i] = {STATE_WIDTH{1'b0}};
+            m_b1[i] = {STATE_WIDTH{1'b0}};
+            v_w2[i] = {STATE_WIDTH{1'b0}};
+            v_b1[i] = {STATE_WIDTH{1'b0}};
+            hidden_mem[i] = {DATA_WIDTH{1'b0}};
+            z1_mem[i] = {DATA_WIDTH{1'b0}};
+            back_base_mem[i] = 64'sd0;
+        end
+        m_b2[0] = {STATE_WIDTH{1'b0}};
+        v_b2[0] = {STATE_WIDTH{1'b0}};
+    end
+
+    function signed [63:0] round_shift_signed;
+        input signed [63:0] in_val;
+        input integer shift_bits;
+        reg signed [63:0] abs_val;
+        reg signed [63:0] offset;
+        begin
+            offset = 64'sd1 <<< (shift_bits - 1);
+            if (in_val >= 0)
+                round_shift_signed = (in_val + offset) >>> shift_bits;
+            else begin
+                abs_val = -in_val;
+                round_shift_signed = -((abs_val + offset) >>> shift_bits);
+            end
+        end
+    endfunction
+
+    function signed [63:0] round_div_signed_const;
+        input signed [63:0] in_val;
+        input integer denom;
+        reg signed [63:0] abs_val;
+        reg signed [63:0] offset;
+        begin
+            offset = denom / 2;
+            if (in_val >= 0)
+                round_div_signed_const = (in_val + offset) / denom;
+            else begin
+                abs_val = -in_val;
+                round_div_signed_const = -((abs_val + offset) / denom);
+            end
+        end
+    endfunction
+
+    function [63:0] round_div_unsigned_const;
+        input [63:0] in_val;
+        input integer denom;
+        begin
+            round_div_unsigned_const = (in_val + (denom / 2)) / denom;
+        end
+    endfunction
+
+    function signed [63:0] trunc_div_signed;
+        input signed [63:0] in_val;
+        input [31:0] denom;
+        reg signed [63:0] abs_val;
+        begin
+            if (in_val >= 0)
+                trunc_div_signed = in_val / denom;
+            else begin
+                abs_val = -in_val;
+                trunc_div_signed = -(abs_val / denom);
+            end
+        end
+    endfunction
+
+    function signed [DATA_WIDTH-1:0] sat_to_data;
+        input signed [63:0] in_val;
+        reg signed [63:0] vmax;
+        reg signed [63:0] vmin;
+        begin
+            vmax = (64'sd1 <<< (DATA_WIDTH - 1)) - 1;
+            vmin = -(64'sd1 <<< (DATA_WIDTH - 1));
+            if (in_val > vmax)
+                sat_to_data = {1'b0, {(DATA_WIDTH-1){1'b1}}};
+            else if (in_val < vmin)
+                sat_to_data = {1'b1, {(DATA_WIDTH-1){1'b0}}};
+            else
+                sat_to_data = in_val[DATA_WIDTH-1:0];
+        end
+    endfunction
+
+    function signed [STATE_WIDTH-1:0] sat_to_state_signed;
+        input signed [63:0] in_val;
+        reg signed [63:0] vmax;
+        reg signed [63:0] vmin;
+        begin
+            vmax = (64'sd1 <<< (STATE_WIDTH - 1)) - 1;
+            vmin = -(64'sd1 <<< (STATE_WIDTH - 1));
+            if (in_val > vmax)
+                sat_to_state_signed = {1'b0, {(STATE_WIDTH-1){1'b1}}};
+            else if (in_val < vmin)
+                sat_to_state_signed = {1'b1, {(STATE_WIDTH-1){1'b0}}};
+            else
+                sat_to_state_signed = in_val[STATE_WIDTH-1:0];
+        end
+    endfunction
+
+    function [STATE_WIDTH-1:0] sat_to_state_unsigned;
+        input [63:0] in_val;
+        begin
+            if (in_val > {STATE_WIDTH{1'b1}})
+                sat_to_state_unsigned = {STATE_WIDTH{1'b1}};
+            else
+                sat_to_state_unsigned = in_val[STATE_WIDTH-1:0];
+        end
+    endfunction
+
+    function [31:0] isqrt32;
+        input [31:0] value;
+        integer bit_idx;
+        reg [31:0] trial;
+        reg [31:0] root;
+        begin
+            root = 32'd0;
+            for (bit_idx = 15; bit_idx >= 0; bit_idx = bit_idx - 1) begin
+                trial = root | (32'd1 << bit_idx);
+                if (trial * trial <= value)
+                    root = trial;
+            end
+            isqrt32 = root;
+        end
+    endfunction
+
+    function signed [15:0] signext_data16;
+        input signed [DATA_WIDTH-1:0] in_val;
+        begin
+            signext_data16 = {{(16-DATA_WIDTH){in_val[DATA_WIDTH-1]}}, in_val};
+        end
+    endfunction
+
+    function signed [15:0] target_from_class;
+        input [1:0] cls;
+        begin
+            target_from_class = $signed({10'd0, cls, 4'd0});
+        end
+    endfunction
+
+    function [63:0] square_signed16;
+        input signed [15:0] in_val;
+        reg signed [31:0] wide_val;
+        reg signed [63:0] square_val;
+        begin
+            wide_val = in_val;
+            square_val = wide_val * wide_val;
+            square_signed16 = square_val[63:0];
+        end
+    endfunction
+
+    function signed [63:0] abs64;
+        input signed [63:0] in_val;
+        begin
+            abs64 = (in_val < 0) ? -in_val : in_val;
+        end
+    endfunction
+
+    function [31:0] checksum_signed32;
+        input [31:0] checksum;
+        input signed [31:0] value;
+        begin
+            checksum_signed32 = checksum ^ value[31:0];
+        end
+    endfunction
+
+    function [31:0] checksum_data;
+        input [31:0] checksum;
+        input signed [DATA_WIDTH-1:0] value;
+        begin
+            checksum_data = checksum ^ {{(32-DATA_WIDTH){value[DATA_WIDTH-1]}}, value};
+        end
+    endfunction
+
+    function signed [DATA_WIDTH-1:0] get_w1_flat;
+        input integer idx;
+        begin
+            get_w1_flat = w1_mem[idx];
+        end
+    endfunction
+
+    function signed [DATA_WIDTH-1:0] get_w2_flat;
+        input integer idx;
+        begin
+            get_w2_flat = w2_mem[idx];
+        end
+    endfunction
+
+    function signed [DATA_WIDTH-1:0] get_b1_flat;
+        input integer idx;
+        begin
+            get_b1_flat = b1_mem[idx];
+        end
+    endfunction
+
+    function signed [STATE_WIDTH-1:0] get_m_w1_flat;
+        input integer idx;
+        begin
+            get_m_w1_flat = m_w1[idx];
+        end
+    endfunction
+
+    function [STATE_WIDTH-1:0] get_v_w1_flat;
+        input integer idx;
+        begin
+            get_v_w1_flat = v_w1[idx];
+        end
+    endfunction
+
+    function signed [STATE_WIDTH-1:0] get_m_w2_flat;
+        input integer idx;
+        begin
+            get_m_w2_flat = m_w2[idx];
+        end
+    endfunction
+
+    function [STATE_WIDTH-1:0] get_v_w2_flat;
+        input integer idx;
+        begin
+            get_v_w2_flat = v_w2[idx];
+        end
+    endfunction
+
+    function signed [STATE_WIDTH-1:0] get_m_b1_flat;
+        input integer idx;
+        begin
+            get_m_b1_flat = m_b1[idx];
+        end
+    endfunction
+
+    function [STATE_WIDTH-1:0] get_v_b1_flat;
+        input integer idx;
+        begin
+            get_v_b1_flat = v_b1[idx];
+        end
+    endfunction
+
+    task adam_update_one;
+        input signed [DATA_WIDTH-1:0] param_old;
+        input signed [STATE_WIDTH-1:0] m_old;
+        input [STATE_WIDTH-1:0] v_old;
+        input signed [63:0] grad_avg;
+        output signed [DATA_WIDTH-1:0] param_next;
+        output signed [STATE_WIDTH-1:0] m_next;
+        output [STATE_WIDTH-1:0] v_next;
+        reg [63:0] v_raw;
+        reg [31:0] denom;
+        reg signed [63:0] delta;
+        begin
+            m_next = sat_to_state_signed(round_div_signed_const($signed(m_old) * 64'sd9 + grad_avg, 10));
+            v_raw = round_div_unsigned_const(({32'd0, v_old} * 64'd999) + (abs64(grad_avg) * abs64(grad_avg)), 1000);
+            v_next = sat_to_state_unsigned(v_raw);
+            denom = isqrt32(v_next) + 32'd1;
+            delta = trunc_div_signed($signed(m_next), denom);
+            param_next = sat_to_data($signed(param_old) - delta);
+        end
+    endtask
+
+    always @(posedge clk) begin
+        if (rst) begin
+            state <= S_IDLE;
+            busy <= 1'b0;
+            done <= 1'b0;
+            sample_done <= 1'b0;
+            batch_done <= 1'b0;
+            sample_index_done <= {SAMPLE_IDX_WIDTH{1'b0}};
+            batch_count <= 8'd0;
+            sample_count <= 16'd0;
+            output_before_q <= 16'sd0;
+            debug_delta2_q <= 16'sd0;
+            debug_hidden0_q <= {DATA_WIDTH{1'b0}};
+            mse_accum <= 64'd0;
+            cycle_count_last <= 32'd0;
+            final_checksum <= 32'd0;
+            cycle_counter <= 32'd0;
+            sample_idx <= {SAMPLE_IDX_WIDTH{1'b0}};
+            sample_in_batch <= 8'd0;
+            batch_idx <= 8'd0;
+            flat_idx <= 13'd0;
+            hidden_idx <= 8'd0;
+            tap_idx <= 8'd0;
+            hidden_acc_scalar <= 64'sd0;
+            output_acc <= 64'sd0;
+            target_q <= 16'sd0;
+            delta2_q <= 16'sd0;
+            back_tmp <= 64'sd0;
+            grad_b2 <= 64'sd0;
+            checksum_accum <= 32'd0;
+            update_target <= UPD_B2;
+            upd_param_old <= {DATA_WIDTH{1'b0}};
+            upd_m_old <= {STATE_WIDTH{1'b0}};
+            upd_v_old <= {STATE_WIDTH{1'b0}};
+            upd_grad_avg <= 64'sd0;
+            upd_param_next <= {DATA_WIDTH{1'b0}};
+            upd_m_next <= {STATE_WIDTH{1'b0}};
+            upd_v_next <= {STATE_WIDTH{1'b0}};
+            upd_delta_signed <= 64'sd0;
+            sqrt_root <= 32'd0;
+            sqrt_bit <= 5'd0;
+            div_abs_num <= 64'd0;
+            div_denom <= 32'd1;
+            div_quot <= 64'd0;
+            div_rem <= 64'd0;
+            div_bit <= 6'd0;
+            div_sign <= 1'b0;
+        end else begin
+            done <= 1'b0;
+            sample_done <= 1'b0;
+            batch_done <= 1'b0;
+            if (busy)
+                cycle_counter <= cycle_counter + 32'd1;
+
+            case (state)
+                S_IDLE: begin
+                    busy <= 1'b0;
+                    if (start) begin
+                        busy <= 1'b1;
+                        sample_idx <= {SAMPLE_IDX_WIDTH{1'b0}};
+                        sample_in_batch <= 8'd0;
+                        batch_idx <= 8'd0;
+                        batch_count <= 8'd0;
+                        sample_count <= 16'd0;
+                        mse_accum <= 64'd0;
+                        cycle_counter <= 32'd0;
+                        flat_idx <= 13'd0;
+                        grad_b2 <= 64'sd0;
+                        state <= S_CLEAR;
+                    end
+                end
+
+                S_CLEAR: begin
+                    grad_w1[flat_idx] <= 64'sd0;
+                    if (flat_idx < N_HIDDEN) begin
+                        grad_w2[flat_idx] <= 64'sd0;
+                        grad_b1[flat_idx] <= 64'sd0;
+                    end
+                    if (flat_idx == W1_DEPTH - 1) begin
+                        flat_idx <= 13'd0;
+                        hidden_idx <= 8'd0;
+                        tap_idx <= 8'd0;
+                        hidden_acc_scalar <= 64'sd0;
+                        state <= S_HIDDEN_INIT;
+                    end else begin
+                        flat_idx <= flat_idx + 13'd1;
+                    end
+                end
+
+                S_HIDDEN_INIT: begin
+                    hidden_idx <= 8'd0;
+                    tap_idx <= 8'd0;
+                    hidden_acc_scalar <= 64'sd0;
+                    state <= S_HIDDEN_MAC;
+                end
+
+                S_HIDDEN_MAC: begin
+                    hidden_acc_scalar <= hidden_acc_scalar
+                        + ($signed(w1_mem[hidden_idx * TOTAL_TAP + tap_idx])
+                        *  $signed(x_rom[sample_idx][DATA_WIDTH*tap_idx +: DATA_WIDTH]));
+                    if (tap_idx == TOTAL_TAP - 1)
+                        state <= S_HIDDEN_STORE;
+                    else
+                        tap_idx <= tap_idx + 8'd1;
+                end
+
+                S_HIDDEN_STORE: begin
+                    hidden_z_tmp = sat_to_data(round_shift_signed(hidden_acc_scalar, SCALE_SHIFT_H) + $signed(b1_mem[hidden_idx]));
+                    if (hidden_z_tmp < 0)
+                        hidden_act_tmp = sat_to_data(round_div_signed_const($signed(hidden_z_tmp), LEAKY_DEN));
+                    else
+                        hidden_act_tmp = hidden_z_tmp;
+
+                    z1_mem[hidden_idx] <= hidden_z_tmp;
+                    hidden_mem[hidden_idx] <= hidden_act_tmp;
+
+                    if (hidden_idx == N_HIDDEN - 1) begin
+                        hidden_idx <= 8'd0;
+                        output_acc <= 64'sd0;
+                        state <= S_OUTPUT_INIT;
+                    end else begin
+                        hidden_idx <= hidden_idx + 8'd1;
+                        tap_idx <= 8'd0;
+                        hidden_acc_scalar <= 64'sd0;
+                        state <= S_HIDDEN_MAC;
+                    end
+                end
+
+                S_OUTPUT_INIT: begin
+                    hidden_idx <= 8'd0;
+                    output_acc <= 64'sd0;
+                    state <= S_OUTPUT_MAC;
+                end
+
+                S_OUTPUT_MAC: begin
+                    output_acc <= output_acc + ($signed(hidden_mem[hidden_idx]) * $signed(w2_mem[hidden_idx]));
+                    if (hidden_idx == N_HIDDEN - 1) begin
+                        target_q <= target_from_class(y_rom[sample_idx]);
+                        state <= S_DELTA;
+                    end else begin
+                        hidden_idx <= hidden_idx + 8'd1;
+                    end
+                end
+
+                S_DELTA: begin
+                    output_before_q <= signext_data16(sat_to_data(round_shift_signed(output_acc, SCALE_SHIFT_O) + $signed(b2_mem[0])));
+                    delta2_q <= signext_data16(sat_to_data(round_shift_signed(output_acc, SCALE_SHIFT_O) + $signed(b2_mem[0]))) - target_q;
+                    debug_delta2_q <= signext_data16(sat_to_data(round_shift_signed(output_acc, SCALE_SHIFT_O) + $signed(b2_mem[0]))) - target_q;
+                    debug_hidden0_q <= hidden_mem[0];
+                    mse_accum <= mse_accum + square_signed16(signext_data16(sat_to_data(round_shift_signed(output_acc, SCALE_SHIFT_O) + $signed(b2_mem[0]))) - target_q);
+                    grad_b2 <= grad_b2 + $signed(signext_data16(sat_to_data(round_shift_signed(output_acc, SCALE_SHIFT_O) + $signed(b2_mem[0]))) - target_q);
+                    hidden_idx <= 8'd0;
+                    state <= S_ACCUM_W2B1;
+                end
+
+                S_ACCUM_W2B1: begin
+                    grad_w2[hidden_idx] <= grad_w2[hidden_idx] + ($signed(delta2_q) * $signed(hidden_mem[hidden_idx]));
+                    back_tmp = $signed(w2_mem[hidden_idx]) * $signed(delta2_q);
+                    if (z1_mem[hidden_idx] < 0)
+                        back_tmp = round_div_signed_const(back_tmp, LEAKY_DEN);
+                    back_base_mem[hidden_idx] <= back_tmp;
+                    grad_b1[hidden_idx] <= grad_b1[hidden_idx] + back_tmp;
+
+                    if (hidden_idx == N_HIDDEN - 1) begin
+                        hidden_idx <= 8'd0;
+                        tap_idx <= 8'd0;
+                        state <= S_ACCUM_W1;
+                    end else begin
+                        hidden_idx <= hidden_idx + 8'd1;
+                    end
+                end
+
+                S_ACCUM_W1: begin
+                    grad_w1[hidden_idx * TOTAL_TAP + tap_idx] <= grad_w1[hidden_idx * TOTAL_TAP + tap_idx]
+                        + ($signed(back_base_mem[hidden_idx]) * $signed(x_rom[sample_idx][DATA_WIDTH*tap_idx +: DATA_WIDTH]));
+                    if (tap_idx == TOTAL_TAP - 1) begin
+                        tap_idx <= 8'd0;
+                        if (hidden_idx == N_HIDDEN - 1) begin
+                            hidden_idx <= 8'd0;
+                            state <= S_NEXT_SAMPLE;
+                        end else begin
+                            hidden_idx <= hidden_idx + 8'd1;
+                        end
+                    end else begin
+                        tap_idx <= tap_idx + 8'd1;
+                    end
+                end
+
+                S_NEXT_SAMPLE: begin
+                    sample_done <= 1'b1;
+                    sample_index_done <= sample_idx;
+                    sample_count <= sample_count + 16'd1;
+                    if (sample_in_batch == BATCH_SIZE - 1) begin
+                        checksum_accum <= 32'd0;
+                        update_target <= UPD_B2;
+                        state <= S_UPDATE_LOAD;
+                    end else begin
+                        sample_idx <= sample_idx + {{(SAMPLE_IDX_WIDTH-1){1'b0}}, 1'b1};
+                        sample_in_batch <= sample_in_batch + 8'd1;
+                        state <= S_HIDDEN_INIT;
+                    end
+                end
+
+                S_UPDATE_LOAD: begin
+                    case (update_target)
+                        UPD_B2: begin
+                            upd_param_old <= b2_mem[0];
+                            upd_m_old <= m_b2[0];
+                            upd_v_old <= v_b2[0];
+                            upd_grad_avg <= round_shift_signed(grad_b2, 6);
+                        end
+                        UPD_W2: begin
+                            upd_param_old <= w2_mem[hidden_idx];
+                            upd_m_old <= m_w2[hidden_idx];
+                            upd_v_old <= v_w2[hidden_idx];
+                            upd_grad_avg <= round_shift_signed(grad_w2[hidden_idx], 6);
+                        end
+                        UPD_B1: begin
+                            upd_param_old <= b1_mem[hidden_idx];
+                            upd_m_old <= m_b1[hidden_idx];
+                            upd_v_old <= v_b1[hidden_idx];
+                            upd_grad_avg <= round_shift_signed(grad_b1[hidden_idx], 6);
+                        end
+                        default: begin
+                            upd_param_old <= w1_mem[flat_idx];
+                            upd_m_old <= m_w1[flat_idx];
+                            upd_v_old <= v_w1[flat_idx];
+                            upd_grad_avg <= round_shift_signed(grad_w1[flat_idx], 6);
+                        end
+                    endcase
+                    state <= S_UPDATE_MV;
+                end
+
+                S_UPDATE_MV: begin
+                    upd_m_next <= sat_to_state_signed(round_div_signed_const($signed(upd_m_old) * 64'sd9 + upd_grad_avg, 10));
+                    v_raw_tmp = round_div_unsigned_const(({32'd0, upd_v_old} * 64'd999) + (abs64(upd_grad_avg) * abs64(upd_grad_avg)), 1000);
+                    upd_v_next <= sat_to_state_unsigned(v_raw_tmp);
+                    state <= S_UPDATE_SQRT_INIT;
+                end
+
+                S_UPDATE_SQRT_INIT: begin
+                    sqrt_root <= 32'd0;
+                    sqrt_bit <= 5'd15;
+                    state <= S_UPDATE_SQRT_STEP;
+                end
+
+                S_UPDATE_SQRT_STEP: begin
+                    sqrt_trial_tmp = sqrt_root | (32'd1 << sqrt_bit);
+                    sqrt_square_tmp = sqrt_trial_tmp * sqrt_trial_tmp;
+                    if (sqrt_square_tmp <= {32'd0, upd_v_next})
+                        sqrt_next_tmp = sqrt_trial_tmp;
+                    else
+                        sqrt_next_tmp = sqrt_root;
+
+                    sqrt_root <= sqrt_next_tmp;
+                    if (sqrt_bit == 5'd0) begin
+                        div_denom <= sqrt_next_tmp + 32'd1;
+                        state <= S_UPDATE_DIV_INIT;
+                    end else begin
+                        sqrt_bit <= sqrt_bit - 5'd1;
+                    end
+                end
+
+                S_UPDATE_DIV_INIT: begin
+                    m_next_wide_tmp = $signed(upd_m_next);
+                    div_sign <= (m_next_wide_tmp < 0);
+                    if (m_next_wide_tmp < 0)
+                        div_abs_num <= -m_next_wide_tmp;
+                    else
+                        div_abs_num <= m_next_wide_tmp;
+                    div_quot <= 64'd0;
+                    div_rem <= 64'd0;
+                    div_bit <= 6'd31;
+                    state <= S_UPDATE_DIV_STEP;
+                end
+
+                S_UPDATE_DIV_STEP: begin
+                    div_rem_shift_tmp = {div_rem[63:0], div_abs_num[div_bit]};
+                    div_quot_next_tmp = div_quot;
+                    if (div_rem_shift_tmp >= {33'd0, div_denom}) begin
+                        div_rem_next_tmp = div_rem_shift_tmp[63:0] - {32'd0, div_denom};
+                        div_quot_next_tmp = div_quot | (64'd1 << div_bit);
+                    end else begin
+                        div_rem_next_tmp = div_rem_shift_tmp[63:0];
+                    end
+
+                    div_rem <= div_rem_next_tmp;
+                    div_quot <= div_quot_next_tmp;
+                    if (div_bit == 6'd0) begin
+                        if (div_sign)
+                            upd_delta_signed <= -$signed(div_quot_next_tmp);
+                        else
+                            upd_delta_signed <= $signed(div_quot_next_tmp);
+                        state <= S_UPDATE_FINISH;
+                    end else begin
+                        div_bit <= div_bit - 6'd1;
+                    end
+                end
+
+                S_UPDATE_FINISH: begin
+                    p_tmp = sat_to_data($signed(upd_param_old) - upd_delta_signed);
+                    m_tmp = upd_m_next;
+                    v_tmp = upd_v_next;
+                    case (update_target)
+                        UPD_B2: begin
+                            b2_mem[0] <= p_tmp;
+                            m_b2[0] <= m_tmp;
+                            v_b2[0] <= v_tmp;
+                            checksum_accum <= checksum_data(32'd0, p_tmp) ^ m_tmp ^ v_tmp;
+                            grad_b2 <= 64'sd0;
+                            hidden_idx <= 8'd0;
+                            update_target <= UPD_W2;
+                            state <= S_UPDATE_LOAD;
+                        end
+                        UPD_W2: begin
+                            w2_mem[hidden_idx] <= p_tmp;
+                            m_w2[hidden_idx] <= m_tmp;
+                            v_w2[hidden_idx] <= v_tmp;
+                            checksum_accum <= checksum_data(checksum_signed32(checksum_accum, m_tmp), p_tmp) ^ v_tmp;
+                            grad_w2[hidden_idx] <= 64'sd0;
+                            update_target <= UPD_B1;
+                            state <= S_UPDATE_LOAD;
+                        end
+                        UPD_B1: begin
+                            b1_mem[hidden_idx] <= p_tmp;
+                            m_b1[hidden_idx] <= m_tmp;
+                            v_b1[hidden_idx] <= v_tmp;
+                            checksum_accum <= checksum_data(checksum_signed32(checksum_accum, m_tmp), p_tmp) ^ v_tmp;
+                            grad_b1[hidden_idx] <= 64'sd0;
+                            if (hidden_idx == N_HIDDEN - 1) begin
+                                flat_idx <= 13'd0;
+                                update_target <= UPD_W1;
+                            end else begin
+                                hidden_idx <= hidden_idx + 8'd1;
+                                update_target <= UPD_W2;
+                            end
+                            state <= S_UPDATE_LOAD;
+                        end
+                        default: begin
+                            w1_mem[flat_idx] <= p_tmp;
+                            m_w1[flat_idx] <= m_tmp;
+                            v_w1[flat_idx] <= v_tmp;
+                            grad_w1[flat_idx] <= 64'sd0;
+                            checksum_accum <= checksum_data(checksum_signed32(checksum_accum, m_tmp), p_tmp) ^ v_tmp;
+                            if (flat_idx == W1_DEPTH - 1) begin
+                                state <= S_NEXT_BATCH;
+                            end else begin
+                                flat_idx <= flat_idx + 13'd1;
+                                state <= S_UPDATE_LOAD;
+                            end
+                        end
+                    endcase
+                end
+
+                S_NEXT_BATCH: begin
+                    batch_done <= 1'b1;
+                    batch_count <= batch_count + 8'd1;
+                    final_checksum <= checksum_accum;
+                    if (batch_idx == NUM_BATCHES - 1) begin
+                        busy <= 1'b0;
+                        done <= 1'b1;
+                        cycle_count_last <= cycle_counter;
+                        state <= S_DONE;
+                    end else begin
+                        batch_idx <= batch_idx + 8'd1;
+                        sample_idx <= sample_idx + {{(SAMPLE_IDX_WIDTH-1){1'b0}}, 1'b1};
+                        sample_in_batch <= 8'd0;
+                        state <= S_HIDDEN_INIT;
+                    end
+                end
+
+                S_DONE: begin
+                    done <= 1'b1;
+                    busy <= 1'b0;
+                end
+
+                default: state <= S_IDLE;
+            endcase
+        end
+    end
+endmodule

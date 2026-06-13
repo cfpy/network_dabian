@@ -1,0 +1,895 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date              : Tue May 19 18:11:27 2026
+| Host              : Yangchaoyi running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file C:/Users/19145/Desktop/dc_codex/shaolu/adam_equalizer_71_64_1_project/outputs/synth_adam_v8_ooc_timing_summary.rpt
+| Design            : Adam_Equalizer_Top_v8
+| Device            : xcvu9p-flga2104
+| Speed File        : -2L  PRODUCTION 1.28 03-30-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (857)
+6. checking no_output_delay (575)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (857)
+--------------------------------
+ There are 857 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (575)
+---------------------------------
+ There are 575 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     15.924        0.000                      0               199773        0.073        0.000                      0               199773       24.458        0.000                       0                 24399  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----                  ------------       ----------      --------------
+adam_equalizer_v8_clk  {0.000 25.000}     50.000          20.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                      WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                      -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+adam_equalizer_v8_clk       15.924        0.000                      0               199773        0.073        0.000                      0               199773       24.458        0.000                       0                 24399  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  adam_equalizer_v8_clk
+  To Clock:  adam_equalizer_v8_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack       15.924ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.073ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       24.458ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             15.924ns  (required time - arrival time)
+  Source:                 u_core/flat_idx_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by adam_equalizer_v8_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Destination:            u_core/upd_grad_avg_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by adam_equalizer_v8_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Path Group:             adam_equalizer_v8_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            50.000ns  (adam_equalizer_v8_clk rise@50.000ns - adam_equalizer_v8_clk rise@0.000ns)
+  Data Path Delay:        34.058ns  (logic 20.554ns (60.350%)  route 13.504ns (39.650%))
+  Logic Levels:           217  (CARRY8=144 LUT1=2 LUT3=2 LUT4=61 LUT5=1 LUT6=4 MUXF7=1 MUXF8=1 RAMD64E=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 50.020 - 50.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock adam_equalizer_v8_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24458, unset)        0.028     0.028    u_core/clk
+                         FDRE                                         r  u_core/flat_idx_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  u_core/flat_idx_reg[1]/Q
+                         net (fo=15048, unplaced)     0.348     0.453    u_core/grad_w1_reg_r2_3264_3327_0_6/ADDRB1
+                         RAMD64E (Prop_RAMD64E_RADR1_O)
+                                                      0.125     0.578 f  u_core/grad_w1_reg_r2_3264_3327_0_6/RAMB/O
+                         net (fo=1, unplaced)         0.107     0.685    u_core/grad_w1_reg_r2_3264_3327_0_6_n_1
+                         LUT6 (Prop_LUT6_I0_O)        0.145     0.830 f  u_core/upd_grad_avg[0]_i_1270/O
+                         net (fo=1, unplaced)         0.032     0.862    u_core/upd_grad_avg[0]_i_1270_n_0
+                         MUXF7 (Prop_MUXF7_I0_O)      0.069     0.931 f  u_core/upd_grad_avg_reg[0]_i_1086/O
+                         net (fo=1, unplaced)         0.000     0.931    u_core/upd_grad_avg_reg[0]_i_1086_n_0
+                         MUXF8 (Prop_MUXF8_I0_O)      0.030     0.961 f  u_core/upd_grad_avg_reg[0]_i_937/O
+                         net (fo=1, unplaced)         0.203     1.164    u_core/upd_grad_avg_reg[0]_i_937_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.100     1.264 f  u_core/upd_grad_avg[0]_i_731/O
+                         net (fo=2, unplaced)         0.197     1.461    u_core/upd_grad_avg[0]_i_731_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.037     1.498 r  u_core/upd_grad_avg[0]_i_717/O
+                         net (fo=1, unplaced)         0.023     1.521    u_core/p_0_out__1[1]
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     1.718 r  u_core/upd_grad_avg_reg[0]_i_440/CO[7]
+                         net (fo=1, unplaced)         0.005     1.723    u_core/upd_grad_avg_reg[0]_i_440_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     1.745 r  u_core/upd_grad_avg_reg[0]_i_896/CO[7]
+                         net (fo=1, unplaced)         0.005     1.750    u_core/upd_grad_avg_reg[0]_i_896_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     1.772 r  u_core/upd_grad_avg_reg[0]_i_1003/CO[7]
+                         net (fo=1, unplaced)         0.005     1.777    u_core/upd_grad_avg_reg[0]_i_1003_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     1.799 r  u_core/upd_grad_avg_reg[0]_i_870/CO[7]
+                         net (fo=1, unplaced)         0.005     1.804    u_core/upd_grad_avg_reg[0]_i_870_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     1.826 r  u_core/upd_grad_avg_reg[0]_i_625/CO[7]
+                         net (fo=1, unplaced)         0.005     1.831    u_core/upd_grad_avg_reg[0]_i_625_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     1.853 r  u_core/upd_grad_avg_reg[0]_i_386/CO[7]
+                         net (fo=1, unplaced)         0.005     1.858    u_core/upd_grad_avg_reg[0]_i_386_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086     1.944 f  u_core/upd_grad_avg_reg[0]_i_183/O[4]
+                         net (fo=3, unplaced)         0.210     2.154    u_core/round_div_signed_const05[52]
+                         LUT1 (Prop_LUT1_I0_O)        0.037     2.191 r  u_core/upd_grad_avg[63]_i_1659/O
+                         net (fo=1, unplaced)         0.032     2.223    u_core/upd_grad_avg[63]_i_1659_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170     2.393 r  u_core/upd_grad_avg_reg[63]_i_1487/CO[7]
+                         net (fo=1, unplaced)         0.005     2.398    u_core/upd_grad_avg_reg[63]_i_1487_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.116     2.514 r  u_core/upd_grad_avg_reg[63]_i_1486/O[5]
+                         net (fo=2, unplaced)         0.123     2.637    u_core/upd_grad_avg_reg[63]_i_1486_n_10
+                         LUT3 (Prop_LUT3_I0_O)        0.070     2.707 r  u_core/upd_grad_avg[63]_i_1169/O
+                         net (fo=1, unplaced)         0.260     2.967    u_core/upd_grad_avg[63]_i_1169_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.139     3.106 r  u_core/upd_grad_avg_reg[63]_i_720/CO[7]
+                         net (fo=1, unplaced)         0.005     3.111    u_core/upd_grad_avg_reg[63]_i_720_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057     3.168 r  u_core/upd_grad_avg_reg[63]_i_376/CO[2]
+                         net (fo=14, unplaced)        0.242     3.410    u_core/upd_grad_avg_reg[63]_i_376_n_5
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.447 r  u_core/upd_grad_avg[63]_i_1185/O
+                         net (fo=1, unplaced)         0.023     3.470    u_core/upd_grad_avg[63]_i_1185_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     3.667 r  u_core/upd_grad_avg_reg[63]_i_727/CO[7]
+                         net (fo=1, unplaced)         0.005     3.672    u_core/upd_grad_avg_reg[63]_i_727_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     3.732 r  u_core/upd_grad_avg_reg[63]_i_377/CO[3]
+                         net (fo=14, unplaced)        0.148     3.880    u_core/upd_grad_avg_reg[63]_i_377_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.917 r  u_core/upd_grad_avg[63]_i_1193/O
+                         net (fo=1, unplaced)         0.023     3.940    u_core/upd_grad_avg[63]_i_1193_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     4.137 r  u_core/upd_grad_avg_reg[63]_i_732/CO[7]
+                         net (fo=1, unplaced)         0.005     4.142    u_core/upd_grad_avg_reg[63]_i_732_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     4.202 r  u_core/upd_grad_avg_reg[63]_i_378/CO[3]
+                         net (fo=14, unplaced)        0.148     4.350    u_core/upd_grad_avg_reg[63]_i_378_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.387 r  u_core/upd_grad_avg[63]_i_1201/O
+                         net (fo=1, unplaced)         0.023     4.410    u_core/upd_grad_avg[63]_i_1201_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     4.607 r  u_core/upd_grad_avg_reg[63]_i_737/CO[7]
+                         net (fo=1, unplaced)         0.005     4.612    u_core/upd_grad_avg_reg[63]_i_737_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     4.672 r  u_core/upd_grad_avg_reg[63]_i_379/CO[3]
+                         net (fo=14, unplaced)        0.148     4.820    u_core/upd_grad_avg_reg[63]_i_379_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.857 r  u_core/upd_grad_avg[63]_i_1209/O
+                         net (fo=1, unplaced)         0.023     4.880    u_core/upd_grad_avg[63]_i_1209_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     5.077 r  u_core/upd_grad_avg_reg[63]_i_742/CO[7]
+                         net (fo=1, unplaced)         0.005     5.082    u_core/upd_grad_avg_reg[63]_i_742_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     5.142 r  u_core/upd_grad_avg_reg[63]_i_380/CO[3]
+                         net (fo=14, unplaced)        0.148     5.290    u_core/upd_grad_avg_reg[63]_i_380_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     5.327 r  u_core/upd_grad_avg[63]_i_1217/O
+                         net (fo=1, unplaced)         0.023     5.350    u_core/upd_grad_avg[63]_i_1217_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     5.547 r  u_core/upd_grad_avg_reg[63]_i_747/CO[7]
+                         net (fo=1, unplaced)         0.005     5.552    u_core/upd_grad_avg_reg[63]_i_747_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     5.612 r  u_core/upd_grad_avg_reg[63]_i_381/CO[3]
+                         net (fo=14, unplaced)        0.148     5.760    u_core/upd_grad_avg_reg[63]_i_381_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     5.797 r  u_core/upd_grad_avg[63]_i_1225/O
+                         net (fo=1, unplaced)         0.023     5.820    u_core/upd_grad_avg[63]_i_1225_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     6.017 r  u_core/upd_grad_avg_reg[63]_i_752/CO[7]
+                         net (fo=1, unplaced)         0.005     6.022    u_core/upd_grad_avg_reg[63]_i_752_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     6.082 r  u_core/upd_grad_avg_reg[63]_i_382/CO[3]
+                         net (fo=14, unplaced)        0.148     6.230    u_core/upd_grad_avg_reg[63]_i_382_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     6.267 r  u_core/upd_grad_avg[56]_i_533/O
+                         net (fo=1, unplaced)         0.023     6.290    u_core/upd_grad_avg[56]_i_533_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     6.487 r  u_core/upd_grad_avg_reg[56]_i_318/CO[7]
+                         net (fo=1, unplaced)         0.005     6.492    u_core/upd_grad_avg_reg[56]_i_318_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     6.552 r  u_core/upd_grad_avg_reg[56]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148     6.700    u_core/upd_grad_avg_reg[56]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     6.737 r  u_core/upd_grad_avg[56]_i_541/O
+                         net (fo=1, unplaced)         0.023     6.760    u_core/upd_grad_avg[56]_i_541_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     6.957 r  u_core/upd_grad_avg_reg[56]_i_323/CO[7]
+                         net (fo=1, unplaced)         0.005     6.962    u_core/upd_grad_avg_reg[56]_i_323_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     7.022 r  u_core/upd_grad_avg_reg[56]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148     7.170    u_core/upd_grad_avg_reg[56]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     7.207 r  u_core/upd_grad_avg[56]_i_549/O
+                         net (fo=1, unplaced)         0.023     7.230    u_core/upd_grad_avg[56]_i_549_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     7.427 r  u_core/upd_grad_avg_reg[56]_i_328/CO[7]
+                         net (fo=1, unplaced)         0.005     7.432    u_core/upd_grad_avg_reg[56]_i_328_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     7.492 r  u_core/upd_grad_avg_reg[56]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148     7.640    u_core/upd_grad_avg_reg[56]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     7.677 r  u_core/upd_grad_avg[56]_i_557/O
+                         net (fo=1, unplaced)         0.023     7.700    u_core/upd_grad_avg[56]_i_557_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     7.897 r  u_core/upd_grad_avg_reg[56]_i_333/CO[7]
+                         net (fo=1, unplaced)         0.005     7.902    u_core/upd_grad_avg_reg[56]_i_333_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     7.962 r  u_core/upd_grad_avg_reg[56]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148     8.110    u_core/upd_grad_avg_reg[56]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     8.147 r  u_core/upd_grad_avg[56]_i_565/O
+                         net (fo=1, unplaced)         0.023     8.170    u_core/upd_grad_avg[56]_i_565_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     8.367 r  u_core/upd_grad_avg_reg[56]_i_338/CO[7]
+                         net (fo=1, unplaced)         0.005     8.372    u_core/upd_grad_avg_reg[56]_i_338_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     8.432 r  u_core/upd_grad_avg_reg[56]_i_210/CO[3]
+                         net (fo=14, unplaced)        0.148     8.580    u_core/upd_grad_avg_reg[56]_i_210_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     8.617 r  u_core/upd_grad_avg[56]_i_573/O
+                         net (fo=1, unplaced)         0.023     8.640    u_core/upd_grad_avg[56]_i_573_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     8.837 r  u_core/upd_grad_avg_reg[56]_i_343/CO[7]
+                         net (fo=1, unplaced)         0.005     8.842    u_core/upd_grad_avg_reg[56]_i_343_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     8.902 r  u_core/upd_grad_avg_reg[56]_i_211/CO[3]
+                         net (fo=14, unplaced)        0.148     9.050    u_core/upd_grad_avg_reg[56]_i_211_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     9.087 r  u_core/upd_grad_avg[56]_i_581/O
+                         net (fo=1, unplaced)         0.023     9.110    u_core/upd_grad_avg[56]_i_581_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     9.307 r  u_core/upd_grad_avg_reg[56]_i_348/CO[7]
+                         net (fo=1, unplaced)         0.005     9.312    u_core/upd_grad_avg_reg[56]_i_348_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     9.372 r  u_core/upd_grad_avg_reg[56]_i_212/CO[3]
+                         net (fo=14, unplaced)        0.148     9.520    u_core/upd_grad_avg_reg[56]_i_212_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037     9.557 r  u_core/upd_grad_avg[56]_i_589/O
+                         net (fo=1, unplaced)         0.023     9.580    u_core/upd_grad_avg[56]_i_589_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197     9.777 r  u_core/upd_grad_avg_reg[56]_i_353/CO[7]
+                         net (fo=1, unplaced)         0.005     9.782    u_core/upd_grad_avg_reg[56]_i_353_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060     9.842 r  u_core/upd_grad_avg_reg[56]_i_213/CO[3]
+                         net (fo=14, unplaced)        0.148     9.990    u_core/upd_grad_avg_reg[56]_i_213_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    10.027 r  u_core/upd_grad_avg[48]_i_533/O
+                         net (fo=1, unplaced)         0.023    10.050    u_core/upd_grad_avg[48]_i_533_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    10.247 r  u_core/upd_grad_avg_reg[48]_i_318/CO[7]
+                         net (fo=1, unplaced)         0.005    10.252    u_core/upd_grad_avg_reg[48]_i_318_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    10.312 r  u_core/upd_grad_avg_reg[48]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148    10.460    u_core/upd_grad_avg_reg[48]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    10.497 r  u_core/upd_grad_avg[48]_i_541/O
+                         net (fo=1, unplaced)         0.023    10.520    u_core/upd_grad_avg[48]_i_541_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    10.717 r  u_core/upd_grad_avg_reg[48]_i_323/CO[7]
+                         net (fo=1, unplaced)         0.005    10.722    u_core/upd_grad_avg_reg[48]_i_323_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    10.782 r  u_core/upd_grad_avg_reg[48]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148    10.930    u_core/upd_grad_avg_reg[48]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    10.967 r  u_core/upd_grad_avg[48]_i_549/O
+                         net (fo=1, unplaced)         0.023    10.990    u_core/upd_grad_avg[48]_i_549_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    11.187 r  u_core/upd_grad_avg_reg[48]_i_328/CO[7]
+                         net (fo=1, unplaced)         0.005    11.192    u_core/upd_grad_avg_reg[48]_i_328_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    11.252 r  u_core/upd_grad_avg_reg[48]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148    11.400    u_core/upd_grad_avg_reg[48]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    11.437 r  u_core/upd_grad_avg[48]_i_557/O
+                         net (fo=1, unplaced)         0.023    11.460    u_core/upd_grad_avg[48]_i_557_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    11.657 r  u_core/upd_grad_avg_reg[48]_i_333/CO[7]
+                         net (fo=1, unplaced)         0.005    11.662    u_core/upd_grad_avg_reg[48]_i_333_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    11.722 r  u_core/upd_grad_avg_reg[48]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148    11.870    u_core/upd_grad_avg_reg[48]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    11.907 r  u_core/upd_grad_avg[48]_i_565/O
+                         net (fo=1, unplaced)         0.023    11.930    u_core/upd_grad_avg[48]_i_565_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    12.127 r  u_core/upd_grad_avg_reg[48]_i_338/CO[7]
+                         net (fo=1, unplaced)         0.005    12.132    u_core/upd_grad_avg_reg[48]_i_338_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    12.192 r  u_core/upd_grad_avg_reg[48]_i_210/CO[3]
+                         net (fo=14, unplaced)        0.148    12.340    u_core/upd_grad_avg_reg[48]_i_210_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    12.377 r  u_core/upd_grad_avg[48]_i_573/O
+                         net (fo=1, unplaced)         0.023    12.400    u_core/upd_grad_avg[48]_i_573_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    12.597 r  u_core/upd_grad_avg_reg[48]_i_343/CO[7]
+                         net (fo=1, unplaced)         0.005    12.602    u_core/upd_grad_avg_reg[48]_i_343_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    12.662 r  u_core/upd_grad_avg_reg[48]_i_211/CO[3]
+                         net (fo=14, unplaced)        0.148    12.810    u_core/upd_grad_avg_reg[48]_i_211_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    12.847 r  u_core/upd_grad_avg[48]_i_581/O
+                         net (fo=1, unplaced)         0.023    12.870    u_core/upd_grad_avg[48]_i_581_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    13.067 r  u_core/upd_grad_avg_reg[48]_i_348/CO[7]
+                         net (fo=1, unplaced)         0.005    13.072    u_core/upd_grad_avg_reg[48]_i_348_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    13.132 r  u_core/upd_grad_avg_reg[48]_i_212/CO[3]
+                         net (fo=14, unplaced)        0.148    13.280    u_core/upd_grad_avg_reg[48]_i_212_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    13.317 r  u_core/upd_grad_avg[48]_i_589/O
+                         net (fo=1, unplaced)         0.023    13.340    u_core/upd_grad_avg[48]_i_589_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    13.537 r  u_core/upd_grad_avg_reg[48]_i_353/CO[7]
+                         net (fo=1, unplaced)         0.005    13.542    u_core/upd_grad_avg_reg[48]_i_353_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    13.602 r  u_core/upd_grad_avg_reg[48]_i_213/CO[3]
+                         net (fo=14, unplaced)        0.148    13.750    u_core/upd_grad_avg_reg[48]_i_213_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    13.787 r  u_core/upd_grad_avg[40]_i_533/O
+                         net (fo=1, unplaced)         0.023    13.810    u_core/upd_grad_avg[40]_i_533_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    14.007 r  u_core/upd_grad_avg_reg[40]_i_318/CO[7]
+                         net (fo=1, unplaced)         0.005    14.012    u_core/upd_grad_avg_reg[40]_i_318_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    14.072 r  u_core/upd_grad_avg_reg[40]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148    14.220    u_core/upd_grad_avg_reg[40]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    14.257 r  u_core/upd_grad_avg[40]_i_541/O
+                         net (fo=1, unplaced)         0.023    14.280    u_core/upd_grad_avg[40]_i_541_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    14.477 r  u_core/upd_grad_avg_reg[40]_i_323/CO[7]
+                         net (fo=1, unplaced)         0.005    14.482    u_core/upd_grad_avg_reg[40]_i_323_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    14.542 r  u_core/upd_grad_avg_reg[40]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148    14.690    u_core/upd_grad_avg_reg[40]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    14.727 r  u_core/upd_grad_avg[40]_i_549/O
+                         net (fo=1, unplaced)         0.023    14.750    u_core/upd_grad_avg[40]_i_549_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    14.947 r  u_core/upd_grad_avg_reg[40]_i_328/CO[7]
+                         net (fo=1, unplaced)         0.005    14.952    u_core/upd_grad_avg_reg[40]_i_328_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    15.012 r  u_core/upd_grad_avg_reg[40]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148    15.160    u_core/upd_grad_avg_reg[40]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    15.197 r  u_core/upd_grad_avg[40]_i_557/O
+                         net (fo=1, unplaced)         0.023    15.220    u_core/upd_grad_avg[40]_i_557_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    15.417 r  u_core/upd_grad_avg_reg[40]_i_333/CO[7]
+                         net (fo=1, unplaced)         0.005    15.422    u_core/upd_grad_avg_reg[40]_i_333_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    15.482 r  u_core/upd_grad_avg_reg[40]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148    15.630    u_core/upd_grad_avg_reg[40]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    15.667 r  u_core/upd_grad_avg[40]_i_565/O
+                         net (fo=1, unplaced)         0.023    15.690    u_core/upd_grad_avg[40]_i_565_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    15.887 r  u_core/upd_grad_avg_reg[40]_i_338/CO[7]
+                         net (fo=1, unplaced)         0.005    15.892    u_core/upd_grad_avg_reg[40]_i_338_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    15.952 r  u_core/upd_grad_avg_reg[40]_i_210/CO[3]
+                         net (fo=14, unplaced)        0.148    16.100    u_core/upd_grad_avg_reg[40]_i_210_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    16.137 r  u_core/upd_grad_avg[40]_i_573/O
+                         net (fo=1, unplaced)         0.023    16.160    u_core/upd_grad_avg[40]_i_573_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    16.357 r  u_core/upd_grad_avg_reg[40]_i_343/CO[7]
+                         net (fo=1, unplaced)         0.005    16.362    u_core/upd_grad_avg_reg[40]_i_343_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    16.422 r  u_core/upd_grad_avg_reg[40]_i_211/CO[3]
+                         net (fo=14, unplaced)        0.148    16.570    u_core/upd_grad_avg_reg[40]_i_211_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    16.607 r  u_core/upd_grad_avg[40]_i_581/O
+                         net (fo=1, unplaced)         0.023    16.630    u_core/upd_grad_avg[40]_i_581_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    16.827 r  u_core/upd_grad_avg_reg[40]_i_348/CO[7]
+                         net (fo=1, unplaced)         0.005    16.832    u_core/upd_grad_avg_reg[40]_i_348_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    16.892 r  u_core/upd_grad_avg_reg[40]_i_212/CO[3]
+                         net (fo=14, unplaced)        0.148    17.040    u_core/upd_grad_avg_reg[40]_i_212_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    17.077 r  u_core/upd_grad_avg[40]_i_589/O
+                         net (fo=1, unplaced)         0.023    17.100    u_core/upd_grad_avg[40]_i_589_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    17.297 r  u_core/upd_grad_avg_reg[40]_i_353/CO[7]
+                         net (fo=1, unplaced)         0.005    17.302    u_core/upd_grad_avg_reg[40]_i_353_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    17.362 r  u_core/upd_grad_avg_reg[40]_i_213/CO[3]
+                         net (fo=14, unplaced)        0.148    17.510    u_core/upd_grad_avg_reg[40]_i_213_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    17.547 r  u_core/upd_grad_avg[32]_i_533/O
+                         net (fo=1, unplaced)         0.023    17.570    u_core/upd_grad_avg[32]_i_533_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    17.767 r  u_core/upd_grad_avg_reg[32]_i_318/CO[7]
+                         net (fo=1, unplaced)         0.005    17.772    u_core/upd_grad_avg_reg[32]_i_318_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    17.832 r  u_core/upd_grad_avg_reg[32]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148    17.980    u_core/upd_grad_avg_reg[32]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    18.017 r  u_core/upd_grad_avg[32]_i_541/O
+                         net (fo=1, unplaced)         0.023    18.040    u_core/upd_grad_avg[32]_i_541_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    18.237 r  u_core/upd_grad_avg_reg[32]_i_323/CO[7]
+                         net (fo=1, unplaced)         0.005    18.242    u_core/upd_grad_avg_reg[32]_i_323_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    18.302 r  u_core/upd_grad_avg_reg[32]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148    18.450    u_core/upd_grad_avg_reg[32]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    18.487 r  u_core/upd_grad_avg[32]_i_549/O
+                         net (fo=1, unplaced)         0.023    18.510    u_core/upd_grad_avg[32]_i_549_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    18.707 r  u_core/upd_grad_avg_reg[32]_i_328/CO[7]
+                         net (fo=1, unplaced)         0.005    18.712    u_core/upd_grad_avg_reg[32]_i_328_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    18.772 r  u_core/upd_grad_avg_reg[32]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148    18.920    u_core/upd_grad_avg_reg[32]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    18.957 r  u_core/upd_grad_avg[32]_i_557/O
+                         net (fo=1, unplaced)         0.023    18.980    u_core/upd_grad_avg[32]_i_557_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    19.177 r  u_core/upd_grad_avg_reg[32]_i_333/CO[7]
+                         net (fo=1, unplaced)         0.005    19.182    u_core/upd_grad_avg_reg[32]_i_333_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    19.242 r  u_core/upd_grad_avg_reg[32]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148    19.390    u_core/upd_grad_avg_reg[32]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    19.427 r  u_core/upd_grad_avg[32]_i_565/O
+                         net (fo=1, unplaced)         0.023    19.450    u_core/upd_grad_avg[32]_i_565_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    19.647 r  u_core/upd_grad_avg_reg[32]_i_338/CO[7]
+                         net (fo=1, unplaced)         0.005    19.652    u_core/upd_grad_avg_reg[32]_i_338_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    19.712 r  u_core/upd_grad_avg_reg[32]_i_210/CO[3]
+                         net (fo=14, unplaced)        0.148    19.860    u_core/upd_grad_avg_reg[32]_i_210_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    19.897 r  u_core/upd_grad_avg[32]_i_573/O
+                         net (fo=1, unplaced)         0.023    19.920    u_core/upd_grad_avg[32]_i_573_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    20.117 r  u_core/upd_grad_avg_reg[32]_i_343/CO[7]
+                         net (fo=1, unplaced)         0.005    20.122    u_core/upd_grad_avg_reg[32]_i_343_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    20.182 r  u_core/upd_grad_avg_reg[32]_i_211/CO[3]
+                         net (fo=14, unplaced)        0.148    20.330    u_core/upd_grad_avg_reg[32]_i_211_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    20.367 r  u_core/upd_grad_avg[32]_i_581/O
+                         net (fo=1, unplaced)         0.023    20.390    u_core/upd_grad_avg[32]_i_581_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    20.587 r  u_core/upd_grad_avg_reg[32]_i_348/CO[7]
+                         net (fo=1, unplaced)         0.005    20.592    u_core/upd_grad_avg_reg[32]_i_348_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    20.652 r  u_core/upd_grad_avg_reg[32]_i_212/CO[3]
+                         net (fo=14, unplaced)        0.148    20.800    u_core/upd_grad_avg_reg[32]_i_212_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    20.837 r  u_core/upd_grad_avg[32]_i_589/O
+                         net (fo=1, unplaced)         0.023    20.860    u_core/upd_grad_avg[32]_i_589_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    21.057 r  u_core/upd_grad_avg_reg[32]_i_353/CO[7]
+                         net (fo=1, unplaced)         0.005    21.062    u_core/upd_grad_avg_reg[32]_i_353_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    21.122 r  u_core/upd_grad_avg_reg[32]_i_213/CO[3]
+                         net (fo=14, unplaced)        0.148    21.270    u_core/upd_grad_avg_reg[32]_i_213_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    21.307 r  u_core/upd_grad_avg[24]_i_533/O
+                         net (fo=1, unplaced)         0.023    21.330    u_core/upd_grad_avg[24]_i_533_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    21.527 r  u_core/upd_grad_avg_reg[24]_i_318/CO[7]
+                         net (fo=1, unplaced)         0.005    21.532    u_core/upd_grad_avg_reg[24]_i_318_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    21.592 r  u_core/upd_grad_avg_reg[24]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148    21.740    u_core/upd_grad_avg_reg[24]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    21.777 r  u_core/upd_grad_avg[24]_i_541/O
+                         net (fo=1, unplaced)         0.023    21.800    u_core/upd_grad_avg[24]_i_541_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    21.997 r  u_core/upd_grad_avg_reg[24]_i_323/CO[7]
+                         net (fo=1, unplaced)         0.005    22.002    u_core/upd_grad_avg_reg[24]_i_323_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    22.062 r  u_core/upd_grad_avg_reg[24]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148    22.210    u_core/upd_grad_avg_reg[24]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    22.247 r  u_core/upd_grad_avg[24]_i_549/O
+                         net (fo=1, unplaced)         0.023    22.270    u_core/upd_grad_avg[24]_i_549_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    22.467 r  u_core/upd_grad_avg_reg[24]_i_328/CO[7]
+                         net (fo=1, unplaced)         0.005    22.472    u_core/upd_grad_avg_reg[24]_i_328_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    22.532 r  u_core/upd_grad_avg_reg[24]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148    22.680    u_core/upd_grad_avg_reg[24]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    22.717 r  u_core/upd_grad_avg[24]_i_557/O
+                         net (fo=1, unplaced)         0.023    22.740    u_core/upd_grad_avg[24]_i_557_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    22.937 r  u_core/upd_grad_avg_reg[24]_i_333/CO[7]
+                         net (fo=1, unplaced)         0.005    22.942    u_core/upd_grad_avg_reg[24]_i_333_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    23.002 r  u_core/upd_grad_avg_reg[24]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148    23.150    u_core/upd_grad_avg_reg[24]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    23.187 r  u_core/upd_grad_avg[24]_i_565/O
+                         net (fo=1, unplaced)         0.023    23.210    u_core/upd_grad_avg[24]_i_565_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    23.407 r  u_core/upd_grad_avg_reg[24]_i_338/CO[7]
+                         net (fo=1, unplaced)         0.005    23.412    u_core/upd_grad_avg_reg[24]_i_338_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    23.472 r  u_core/upd_grad_avg_reg[24]_i_210/CO[3]
+                         net (fo=14, unplaced)        0.148    23.620    u_core/upd_grad_avg_reg[24]_i_210_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    23.657 r  u_core/upd_grad_avg[24]_i_573/O
+                         net (fo=1, unplaced)         0.023    23.680    u_core/upd_grad_avg[24]_i_573_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    23.877 r  u_core/upd_grad_avg_reg[24]_i_343/CO[7]
+                         net (fo=1, unplaced)         0.005    23.882    u_core/upd_grad_avg_reg[24]_i_343_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    23.942 r  u_core/upd_grad_avg_reg[24]_i_211/CO[3]
+                         net (fo=14, unplaced)        0.148    24.090    u_core/upd_grad_avg_reg[24]_i_211_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    24.127 r  u_core/upd_grad_avg[24]_i_581/O
+                         net (fo=1, unplaced)         0.023    24.150    u_core/upd_grad_avg[24]_i_581_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    24.347 r  u_core/upd_grad_avg_reg[24]_i_348/CO[7]
+                         net (fo=1, unplaced)         0.005    24.352    u_core/upd_grad_avg_reg[24]_i_348_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    24.412 r  u_core/upd_grad_avg_reg[24]_i_212/CO[3]
+                         net (fo=14, unplaced)        0.148    24.560    u_core/upd_grad_avg_reg[24]_i_212_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    24.597 r  u_core/upd_grad_avg[24]_i_589/O
+                         net (fo=1, unplaced)         0.023    24.620    u_core/upd_grad_avg[24]_i_589_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    24.817 r  u_core/upd_grad_avg_reg[24]_i_353/CO[7]
+                         net (fo=1, unplaced)         0.005    24.822    u_core/upd_grad_avg_reg[24]_i_353_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    24.882 r  u_core/upd_grad_avg_reg[24]_i_213/CO[3]
+                         net (fo=14, unplaced)        0.148    25.030    u_core/upd_grad_avg_reg[24]_i_213_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    25.067 r  u_core/upd_grad_avg[16]_i_465/O
+                         net (fo=1, unplaced)         0.023    25.090    u_core/upd_grad_avg[16]_i_465_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    25.287 r  u_core/upd_grad_avg_reg[16]_i_297/CO[7]
+                         net (fo=1, unplaced)         0.005    25.292    u_core/upd_grad_avg_reg[16]_i_297_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    25.352 r  u_core/upd_grad_avg_reg[16]_i_203/CO[3]
+                         net (fo=14, unplaced)        0.148    25.500    u_core/upd_grad_avg_reg[16]_i_203_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    25.537 r  u_core/upd_grad_avg[16]_i_473/O
+                         net (fo=1, unplaced)         0.023    25.560    u_core/upd_grad_avg[16]_i_473_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    25.757 r  u_core/upd_grad_avg_reg[16]_i_302/CO[7]
+                         net (fo=1, unplaced)         0.005    25.762    u_core/upd_grad_avg_reg[16]_i_302_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    25.822 r  u_core/upd_grad_avg_reg[16]_i_204/CO[3]
+                         net (fo=14, unplaced)        0.148    25.970    u_core/upd_grad_avg_reg[16]_i_204_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    26.007 r  u_core/upd_grad_avg[16]_i_481/O
+                         net (fo=1, unplaced)         0.023    26.030    u_core/upd_grad_avg[16]_i_481_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    26.227 r  u_core/upd_grad_avg_reg[16]_i_307/CO[7]
+                         net (fo=1, unplaced)         0.005    26.232    u_core/upd_grad_avg_reg[16]_i_307_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    26.292 r  u_core/upd_grad_avg_reg[16]_i_205/CO[3]
+                         net (fo=14, unplaced)        0.148    26.440    u_core/upd_grad_avg_reg[16]_i_205_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    26.477 r  u_core/upd_grad_avg[16]_i_489/O
+                         net (fo=1, unplaced)         0.023    26.500    u_core/upd_grad_avg[16]_i_489_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    26.697 r  u_core/upd_grad_avg_reg[16]_i_312/CO[7]
+                         net (fo=1, unplaced)         0.005    26.702    u_core/upd_grad_avg_reg[16]_i_312_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    26.762 r  u_core/upd_grad_avg_reg[16]_i_206/CO[3]
+                         net (fo=14, unplaced)        0.148    26.910    u_core/upd_grad_avg_reg[16]_i_206_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    26.947 r  u_core/upd_grad_avg[16]_i_497/O
+                         net (fo=1, unplaced)         0.023    26.970    u_core/upd_grad_avg[16]_i_497_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    27.167 r  u_core/upd_grad_avg_reg[16]_i_317/CO[7]
+                         net (fo=1, unplaced)         0.005    27.172    u_core/upd_grad_avg_reg[16]_i_317_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    27.232 r  u_core/upd_grad_avg_reg[16]_i_207/CO[3]
+                         net (fo=14, unplaced)        0.148    27.380    u_core/upd_grad_avg_reg[16]_i_207_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    27.417 r  u_core/upd_grad_avg[16]_i_505/O
+                         net (fo=1, unplaced)         0.023    27.440    u_core/upd_grad_avg[16]_i_505_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    27.637 r  u_core/upd_grad_avg_reg[16]_i_322/CO[7]
+                         net (fo=1, unplaced)         0.005    27.642    u_core/upd_grad_avg_reg[16]_i_322_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    27.702 r  u_core/upd_grad_avg_reg[16]_i_208/CO[3]
+                         net (fo=14, unplaced)        0.148    27.850    u_core/upd_grad_avg_reg[16]_i_208_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    27.887 r  u_core/upd_grad_avg[0]_i_895/O
+                         net (fo=1, unplaced)         0.023    27.910    u_core/upd_grad_avg[0]_i_895_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    28.107 r  u_core/upd_grad_avg_reg[0]_i_650/CO[7]
+                         net (fo=1, unplaced)         0.005    28.112    u_core/upd_grad_avg_reg[0]_i_650_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    28.172 r  u_core/upd_grad_avg_reg[16]_i_209/CO[3]
+                         net (fo=14, unplaced)        0.148    28.320    u_core/upd_grad_avg_reg[16]_i_209_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    28.357 r  u_core/upd_grad_avg[0]_i_662/O
+                         net (fo=1, unplaced)         0.023    28.380    u_core/upd_grad_avg[0]_i_662_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    28.577 r  u_core/upd_grad_avg_reg[0]_i_405/CO[7]
+                         net (fo=1, unplaced)         0.005    28.582    u_core/upd_grad_avg_reg[0]_i_405_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    28.642 r  u_core/upd_grad_avg_reg[0]_i_404/CO[3]
+                         net (fo=14, unplaced)        0.148    28.790    u_core/upd_grad_avg_reg[0]_i_404_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    28.827 r  u_core/upd_grad_avg[0]_i_649/O
+                         net (fo=1, unplaced)         0.023    28.850    u_core/upd_grad_avg[0]_i_649_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    29.047 r  u_core/upd_grad_avg_reg[0]_i_403/CO[7]
+                         net (fo=1, unplaced)         0.005    29.052    u_core/upd_grad_avg_reg[0]_i_403_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    29.112 r  u_core/upd_grad_avg_reg[0]_i_192/CO[3]
+                         net (fo=14, unplaced)        0.148    29.260    u_core/upd_grad_avg_reg[0]_i_192_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    29.297 r  u_core/upd_grad_avg[0]_i_670/O
+                         net (fo=1, unplaced)         0.023    29.320    u_core/upd_grad_avg[0]_i_670_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    29.517 r  u_core/upd_grad_avg_reg[0]_i_410/CO[7]
+                         net (fo=1, unplaced)         0.005    29.522    u_core/upd_grad_avg_reg[0]_i_410_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    29.582 r  u_core/upd_grad_avg_reg[0]_i_193/CO[3]
+                         net (fo=14, unplaced)        0.148    29.730    u_core/upd_grad_avg_reg[0]_i_193_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    29.767 r  u_core/upd_grad_avg[0]_i_678/O
+                         net (fo=1, unplaced)         0.023    29.790    u_core/upd_grad_avg[0]_i_678_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    29.987 r  u_core/upd_grad_avg_reg[0]_i_415/CO[7]
+                         net (fo=1, unplaced)         0.005    29.992    u_core/upd_grad_avg_reg[0]_i_415_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    30.052 r  u_core/upd_grad_avg_reg[0]_i_194/CO[3]
+                         net (fo=14, unplaced)        0.148    30.200    u_core/upd_grad_avg_reg[0]_i_194_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    30.237 r  u_core/upd_grad_avg[0]_i_686/O
+                         net (fo=1, unplaced)         0.023    30.260    u_core/upd_grad_avg[0]_i_686_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    30.457 r  u_core/upd_grad_avg_reg[0]_i_420/CO[7]
+                         net (fo=1, unplaced)         0.005    30.462    u_core/upd_grad_avg_reg[0]_i_420_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    30.522 r  u_core/upd_grad_avg_reg[0]_i_195/CO[3]
+                         net (fo=14, unplaced)        0.148    30.670    u_core/upd_grad_avg_reg[0]_i_195_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    30.707 r  u_core/upd_grad_avg[0]_i_694/O
+                         net (fo=1, unplaced)         0.023    30.730    u_core/upd_grad_avg[0]_i_694_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    30.927 r  u_core/upd_grad_avg_reg[0]_i_425/CO[7]
+                         net (fo=1, unplaced)         0.005    30.932    u_core/upd_grad_avg_reg[0]_i_425_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    30.992 r  u_core/upd_grad_avg_reg[0]_i_196/CO[3]
+                         net (fo=14, unplaced)        0.148    31.140    u_core/upd_grad_avg_reg[0]_i_196_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    31.177 r  u_core/upd_grad_avg[0]_i_702/O
+                         net (fo=1, unplaced)         0.023    31.200    u_core/upd_grad_avg[0]_i_702_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    31.397 r  u_core/upd_grad_avg_reg[0]_i_430/CO[7]
+                         net (fo=1, unplaced)         0.005    31.402    u_core/upd_grad_avg_reg[0]_i_430_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    31.462 r  u_core/upd_grad_avg_reg[0]_i_197/CO[3]
+                         net (fo=14, unplaced)        0.148    31.610    u_core/upd_grad_avg_reg[0]_i_197_n_4
+                         LUT4 (Prop_LUT4_I3_O)        0.037    31.647 r  u_core/upd_grad_avg[0]_i_710/O
+                         net (fo=1, unplaced)         0.023    31.670    u_core/upd_grad_avg[0]_i_710_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    31.867 r  u_core/upd_grad_avg_reg[0]_i_435/CO[7]
+                         net (fo=1, unplaced)         0.005    31.872    u_core/upd_grad_avg_reg[0]_i_435_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[3])
+                                                      0.060    31.932 r  u_core/upd_grad_avg_reg[0]_i_198/CO[3]
+                         net (fo=14, unplaced)        0.148    32.080    u_core/upd_grad_avg_reg[0]_i_198_n_4
+                         LUT3 (Prop_LUT3_I0_O)        0.037    32.117 r  u_core/upd_grad_avg[0]_i_447/O
+                         net (fo=1, unplaced)         0.023    32.140    u_core/upd_grad_avg[0]_i_447_n_0
+                         CARRY8 (Prop_CARRY8_S[1]_CO[7])
+                                                      0.197    32.337 r  u_core/upd_grad_avg_reg[0]_i_199/CO[7]
+                         net (fo=1, unplaced)         0.005    32.342    u_core/upd_grad_avg_reg[0]_i_199_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[2])
+                                                      0.057    32.399 r  u_core/upd_grad_avg_reg[0]_i_77/CO[2]
+                         net (fo=1, unplaced)         0.203    32.602    u_core/upd_grad_avg_reg[0]_i_77_n_5
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199    32.801 r  u_core/upd_grad_avg_reg[0]_i_23/CO[7]
+                         net (fo=1, unplaced)         0.005    32.806    u_core/upd_grad_avg_reg[0]_i_23_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    32.828 r  u_core/upd_grad_avg_reg[16]_i_120/CO[7]
+                         net (fo=1, unplaced)         0.005    32.833    u_core/upd_grad_avg_reg[16]_i_120_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    32.855 r  u_core/upd_grad_avg_reg[24]_i_120/CO[7]
+                         net (fo=1, unplaced)         0.005    32.860    u_core/upd_grad_avg_reg[24]_i_120_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    32.882 r  u_core/upd_grad_avg_reg[32]_i_120/CO[7]
+                         net (fo=1, unplaced)         0.005    32.887    u_core/upd_grad_avg_reg[32]_i_120_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    32.909 r  u_core/upd_grad_avg_reg[40]_i_120/CO[7]
+                         net (fo=1, unplaced)         0.005    32.914    u_core/upd_grad_avg_reg[40]_i_120_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022    32.936 r  u_core/upd_grad_avg_reg[48]_i_120/CO[7]
+                         net (fo=1, unplaced)         0.005    32.941    u_core/upd_grad_avg_reg[48]_i_120_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086    33.027 f  u_core/upd_grad_avg_reg[56]_i_120/O[4]
+                         net (fo=1, unplaced)         0.204    33.231    u_core/upd_grad_avg_reg[56]_i_120_n_11
+                         LUT1 (Prop_LUT1_I0_O)        0.037    33.268 r  u_core/upd_grad_avg[56]_i_64/O
+                         net (fo=1, unplaced)         0.032    33.300    u_core/p_0_out__2[52]
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.170    33.470 r  u_core/upd_grad_avg_reg[56]_i_12/CO[7]
+                         net (fo=1, unplaced)         0.005    33.475    u_core/upd_grad_avg_reg[56]_i_12_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.086    33.561 r  u_core/upd_grad_avg_reg[63]_i_13/O[4]
+                         net (fo=1, unplaced)         0.204    33.765    u_core/upd_grad_avg_reg[63]_i_13_n_11
+                         LUT5 (Prop_LUT5_I1_O)        0.038    33.803 r  u_core/upd_grad_avg[61]_i_4/O
+                         net (fo=1, unplaced)         0.197    34.000    u_core/upd_grad_avg[61]_i_4_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038    34.038 r  u_core/upd_grad_avg[61]_i_1/O
+                         net (fo=1, unplaced)         0.048    34.086    u_core/upd_grad_avg[61]_i_1_n_0
+                         FDRE                                         r  u_core/upd_grad_avg_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock adam_equalizer_v8_clk rise edge)
+                                                     50.000    50.000 r  
+                                                      0.000    50.000 r  clk (IN)
+                         net (fo=24458, unset)        0.020    50.020    u_core/clk
+                         FDRE                                         r  u_core/upd_grad_avg_reg[61]/C
+                         clock pessimism              0.000    50.020    
+                         clock uncertainty           -0.035    49.985    
+                         FDRE (Setup_FDRE_C_D)        0.025    50.010    u_core/upd_grad_avg_reg[61]
+  -------------------------------------------------------------------
+                         required time                         50.010    
+                         arrival time                         -34.086    
+  -------------------------------------------------------------------
+                         slack                                 15.924    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.073ns  (arrival time - required time)
+  Source:                 u_core/hidden_idx_reg[3]__0/C
+                            (rising edge-triggered cell FDRE clocked by adam_equalizer_v8_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Destination:            u_core/back_base_mem_reg_0_63_0_0/SP/ADR3
+                            (rising edge-triggered cell RAMS64E clocked by adam_equalizer_v8_clk  {rise@0.000ns fall@25.000ns period=50.000ns})
+  Path Group:             adam_equalizer_v8_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (adam_equalizer_v8_clk rise@0.000ns - adam_equalizer_v8_clk rise@0.000ns)
+  Data Path Delay:        0.123ns  (logic 0.038ns (30.894%)  route 0.085ns (69.106%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.012ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.000ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock adam_equalizer_v8_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24458, unset)        0.012     0.012    u_core/clk
+                         FDRE                                         r  u_core/hidden_idx_reg[3]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.050 r  u_core/hidden_idx_reg[3]__0/Q
+                         net (fo=64, unplaced)        0.085     0.135    u_core/back_base_mem_reg_0_63_0_0/A3
+                         RAMS64E                                      r  u_core/back_base_mem_reg_0_63_0_0/SP/ADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock adam_equalizer_v8_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=24458, unset)        0.000     0.000    u_core/back_base_mem_reg_0_63_0_0/WCLK
+                         RAMS64E                                      r  u_core/back_base_mem_reg_0_63_0_0/SP/CLK
+                         clock pessimism              0.000     0.000    
+                         RAMS64E (Hold_RAMS64E_CLK_ADR3)
+                                                      0.062     0.062    u_core/back_base_mem_reg_0_63_0_0/SP
+  -------------------------------------------------------------------
+                         required time                         -0.062    
+                         arrival time                           0.135    
+  -------------------------------------------------------------------
+                         slack                                  0.073    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         adam_equalizer_v8_clk
+Waveform(ns):       { 0.000 25.000 }
+Period(ns):         50.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.355         50.000      48.645               u_core/sample_idx_reg_rep/CLKARDCLK
+Low Pulse Width   Slow    RAMB36E2/CLKARDCLK  n/a            0.542         25.000      24.458               u_core/sample_idx_reg_rep/CLKARDCLK
+High Pulse Width  Slow    RAMB36E2/CLKARDCLK  n/a            0.542         25.000      24.458               u_core/sample_idx_reg_rep/CLKARDCLK
+
+
+

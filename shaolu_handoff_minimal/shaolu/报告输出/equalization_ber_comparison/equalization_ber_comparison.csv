@@ -1,0 +1,3 @@
+﻿case,method,valid_symbols,symbol_error,symbol_accuracy,bit_error,ber
+无均衡直接判决,71-tap输入窗口中心抽头直接PAM4判决,200000,147652,0.26174000,198094,0.495235
+训练后神经网络均衡,v10 RTL全量XSim输出,200000,170,0.99915000,170,0.000425
